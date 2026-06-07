@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | CampusRecruit</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .auth-page { background: #07070f; overflow: hidden; position: relative; }
+
+    .reg-orb {
+      position: fixed; border-radius: 50%; filter: blur(80px);
+      pointer-events: none; z-index: 0; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reg-orb.r1 { width: 380px; height: 380px; background: rgba(108,92,231,0.1); top: -10%; right: -5%; }
+    .reg-orb.r2 { width: 300px; height: 300px; background: rgba(168,85,247,0.06); bottom: -10%; left: -5%; }
+    .reg-orb.r3 { width: 200px; height: 200px; background: rgba(6,182,212,0.05); top: 50%; right: 10%; }
+
+    .reg-stage {
+      width: 100%; max-width: 480px;
+      padding: 2.5rem 2.5rem 2rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(40px) saturate(1.2);
+      -webkit-backdrop-filter: blur(40px) saturate(1.2);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+      position: relative; overflow: hidden;
+      animation: premiumScaleIn 0.6s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    .reg-stage::before {
+      content: ''; position: absolute; top: -40%; left: -20%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(108,92,231,0.08), transparent);
+      pointer-events: none;
+    }
+
+    .reg-brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      animation: premiumSlideUp 0.5s 0.05s var(--spring) forwards;
+      opacity: 0;
+    }
+    .reg-brand .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: white; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(108,92,231,0.3);
+    }
+    .reg-brand span { font-weight: 700; font-size: 0.9375rem; font-family: var(--font-display); color: var(--ink); }
+
+    .reg-headline { margin-bottom: 1.75rem; }
+    .reg-headline h1 {
+      font-size: 1.375rem; font-weight: 700; font-family: var(--font-display);
+      color: var(--ink); letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #f1f1f7, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .reg-headline p { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.25rem; }
+
+    .reg-track {
+      display: flex; gap: 0.375rem; margin-bottom: 2rem;
+      animation: premiumSlideUp 0.5s 0.1s var(--spring) forwards;
+      opacity: 0;
+    }
+    .reg-track .track-dot {
+      flex: 1; height: 3px; border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+    .reg-track .track-dot.active {
+      background: linear-gradient(90deg, #6c5ce7, #a855f7);
+      box-shadow: 0 0 14px rgba(108,92,231,0.25);
+    }
+    .reg-track .track-dot.done { background: #6c5ce7; }
+
+    .reg-step { display: none; }
+    .reg-step.visible { display: block; animation: stepSlideIn 0.45s var(--ease-smooth) forwards; }
+    .reg-step.exit { animation: stepSlideOut 0.3s var(--ease-smooth) forwards; }
+
+    @keyframes stepSlideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes stepSlideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-24px); }
+    }
+
+    .reg-step-label {
+      font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);
+      margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* Floating label fields */
+    .fl-field {
+      position: relative; margin-bottom: 1.25rem;
+    }
+    .fl-field input, .fl-field select {
+      width: 100%; padding: 1rem 1rem 0.5rem;
+      font-size: 0.9rem; font-family: var(--font-body);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      color: var(--ink);
+      transition: all 0.35s var(--ease-smooth);
+      outline: none;
+    }
+    .fl-field input:hover, .fl-field select:hover {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .fl-field input:focus, .fl-field select:focus {
+      border-color: rgba(108,92,231,0.2);
+      background: rgba(108,92,231,0.03);
+      box-shadow: 0 0 0 4px rgba(108,92,231,0.06), 0 0 30px rgba(108,92,231,0.02);
+    }
+    .fl-field label {
+      position: absolute; left: 1rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem; color: var(--ink-muted);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-smooth);
+      font-family: var(--font-body);
+      padding: 0 0.2rem;
+    }
+    .fl-field.is-floating label,
+    .fl-field input:focus + label,
+    .fl-field select:focus + label {
+      top: 0.35rem; transform: translateY(0);
+      font-size: 0.6rem; color: #a78bfa;
+      font-weight: 600; letter-spacing: 0.03em;
+    }
+
+    .fl-field .fl-bar {
+      position: absolute; bottom: 0; left: 50%;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #6c5ce7, #a855f7);
+      border-radius: 999px;
+      transition: all 0.4s var(--ease-smooth);
+      transform: translateX(-50%);
+    }
+    .fl-field input:focus ~ .fl-bar { width: 80%; }
+
+    /* Role cards */
+    .reg-role-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin-bottom: 1.5rem; margin-top: 0.5rem;
+    }
+    .reg-role-card {
+      padding: 1.5rem 1.25rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.4s var(--spring);
+      font-family: var(--font-body);
+      color: var(--ink-soft);
+      position: relative; overflow: hidden;
+    }
+    .reg-role-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(108,92,231,0.04));
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .reg-role-card:hover {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .reg-role-card:hover::after { opacity: 1; }
+    .reg-role-card.selected {
+      border-color: #6c5ce7;
+      background: rgba(108,92,231,0.08);
+      box-shadow: 0 0 0 1px #6c5ce7, 0 8px 32px rgba(108,92,231,0.1);
+      transform: translateY(-3px);
+    }
+    .reg-role-card .role-emoji { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    .reg-role-card strong { display: block; font-size: 0.9375rem; color: var(--ink); margin-bottom: 0.15rem; }
+    .reg-role-card span { font-size: 0.75rem; }
+
+    .reg-academic-fields {
+      padding: 1rem; border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      margin-bottom: 1.125rem;
+      display: none;
+    }
+    .reg-academic-fields.show { display: block; animation: premiumSlideUp 0.4s var(--spring) forwards; }
+
+    .reg-step-actions {
+      display: flex; gap: 0.75rem; margin-top: 1.5rem;
+      animation: premiumSlideUp 0.4s 0.1s var(--spring) forwards;
+    }
+    .reg-step-actions button {
+      flex: 1; padding: 0.8125rem;
+      font-size: 0.875rem; font-weight: 600;
+      font-family: var(--font-body);
+      border: none; border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.35s var(--spring);
+    }
+    .reg-btn-primary {
+      background: linear-gradient(135deg, #6c5ce7, #a855f7, #6c5ce7);
+      background-size: 200% 200%;
+      color: white;
+      box-shadow: 0 4px 20px rgba(108,92,231,0.25);
+    }
+    .reg-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,92,231,0.35); }
+    .reg-btn-primary:active { transform: scale(0.97); }
+    .reg-btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--ink-soft);
+      border: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    .reg-btn-ghost:hover { background: rgba(255,255,255,0.06); color: var(--ink); }
+
+    .reg-alert-wrap { min-height: 0; transition: all 0.4s ease; }
+    .reg-alert-wrap .alert { animation: shakeErr 0.4s ease; }
+
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .reg-success {
+      text-align: center; padding: 2rem 1rem; display: none;
+    }
+    .reg-success.show { display: block; }
+    .reg-success .check-circle {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(48,209,88,0.1);
+      border: 2px solid rgba(48,209,88,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #30d158;
+      margin: 0 auto 1rem;
+      animation: successBounce 0.7s var(--spring) forwards;
+    }
+    @keyframes successBounce {
+      0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+      60% { transform: scale(1.25) rotate(3deg); }
+      80% { transform: scale(0.95) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .reg-success h2 {
+      color: var(--ink); font-family: var(--font-display);
+      font-size: 1.25rem; font-weight: 700;
+    }
+    .reg-success p { color: var(--ink-soft); font-size: 0.875rem; margin-top: 0.25rem; }
+
+    .reg-footer {
+      text-align: center; margin-top: 1.5rem;
+      animation: premiumSlideUp 0.5s 0.2s var(--spring) forwards;
+      opacity: 0;
+    }
+    .reg-footer a { font-size: 0.8125rem; color: var(--ink-muted); transition: color 0.3s ease; }
+    .reg-footer a:hover { color: #a78bfa; }
+    .reg-footer .sep { color: var(--ink-muted); margin: 0 0.5rem; }
+
+    @keyframes premiumScaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes premiumSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="reg-orb r1" id="orb1"></div>
+  <div class="reg-orb r2" id="orb2"></div>
+  <div class="reg-orb r3" id="orb3"></div>
+
+  <div class="auth-page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;background:transparent;position:relative;z-index:1">
+    <div class="reg-stage">
+      <div id="reg-form-area">
+        <div class="reg-brand">
+          <div class="brand-icon">CR</div>
+          <span>CampusRecruit</span>
+        </div>
+
+        <div class="reg-headline">
+          <h1 id="reg-title">Begin your journey</h1>
+          <p id="reg-subtitle">Join the premium campus placement platform</p>
+        </div>
+
+        <div class="reg-track" id="reg-track">
+          <div class="track-dot active"></div>
+          <div class="track-dot"></div>
+          <div class="track-dot"></div>
+        </div>
+
+        <div id="reg-alert-wrap" class="reg-alert-wrap"></div>
+
+        <form id="register-form">
+          <input type="hidden" id="user_role" value="student" />
+
+          <!-- Step 1: Role -->
+          <div class="reg-step visible" data-step="0">
+            <div class="reg-step-label">Step 1 of 3 — Who are you?</div>
+            <div class="reg-role-grid">
+              <button type="button" class="reg-role-card selected" data-role="student">
+                <span class="role-emoji">🎓</span>
+                <strong>Student</strong>
+                <span>Apply to internships & jobs</span>
+              </button>
+              <button type="button" class="reg-role-card" data-role="company">
+                <span class="role-emoji">🏢</span>
+                <strong>Company</strong>
+                <span>Hire campus talent</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Basic Info -->
+          <div class="reg-step" data-step="1">
+            <div class="reg-step-label">Step 2 of 3 — Your details</div>
+            <div class="fl-field">
+              <input type="text" id="full_name" required autocomplete="name" />
+              <label for="full_name">Full name</label>
+              <div class="fl-bar"></div>
+            </div>
+            <div class="fl-field">
+              <input type="email" id="reg-email" required autocomplete="email" />
+              <label for="reg-email">Email address</label>
+              <div class="fl-bar"></div>
+            </div>
+            <div class="fl-field">
+              <input type="password" id="reg-password" required minlength="6" />
+              <label for="reg-password">Password (min 6 chars)</label>
+              <div class="fl-bar"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Academic -->
+          <div class="reg-step" data-step="2">
+            <div class="reg-step-label">Step 3 of 3 — Profile details</div>
+            <div class="reg-academic-fields show" id="academic-section">
+              <div class="fl-field">
+                <input type="text" id="branch" />
+                <label for="branch">Branch (e.g. CSE, ECE, IT)</label>
+                <div class="fl-bar"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+                <div class="fl-field">
+                  <input type="number" id="cgpa" step="0.01" min="0" max="10" />
+                  <label for="cgpa">CGPA</label>
+                  <div class="fl-bar"></div>
+                </div>
+                <div class="fl-field">
+                  <input type="number" id="backlogs" min="0" value="0" />
+                  <label for="backlogs">Backlogs</label>
+                  <div class="fl-bar"></div>
+                </div>
+              </div>
+            </div>
+            <div id="academic-placeholder" style="display:none;padding:1rem;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);text-align:center;color:var(--ink-muted);font-size:0.8125rem">
+              No academic profile needed for company accounts.
+            </div>
+          </div>
+
+          <div class="reg-step-actions" id="step-actions">
+            <button type="button" class="reg-btn-ghost" id="reg-back-btn" style="display:none">← Back</button>
+            <button type="button" class="reg-btn-primary" id="reg-next-btn">Continue →</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="reg-success" id="reg-success">
+        <div class="check-circle">✓</div>
+        <h2>Account created!</h2>
+        <p>Redirecting to your dashboard...</p>
+      </div>
+
+      <div class="reg-footer" id="reg-footer">
+        <a href="login.html">Sign in</a>
+        <span class="sep">·</span>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    seedDemoData();
+    redirectIfLoggedIn();
+
+    // Mouse-reactive orbs
+    document.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 2;
+      var y = (e.clientY / window.innerHeight - 0.5) * 2;
+      document.getElementById('orb1').style.transform = 'translate(' + (x * 18) + 'px, ' + (y * 12) + 'px)';
+      document.getElementById('orb2').style.transform = 'translate(' + (x * -12) + 'px, ' + (y * -18) + 'px)';
+      document.getElementById('orb3').style.transform = 'translate(' + (x * 8) + 'px, ' + (y * -8) + 'px)';
+    });
+
+    // Floating labels
+    document.querySelectorAll('.fl-field input').forEach(function (input) {
+      function update() {
+        input.parentElement.classList.toggle('is-floating', input.value.length > 0);
+      }
+      input.addEventListener('input', update);
+      update();
+    });
+
+    var regStep = 0;
+    var regRole = 'student';
+    var REG_STEPS = 3;
+
+    function updateRegStep(index) {
+      var prev = regStep;
+      regStep = index;
+      var steps = document.querySelectorAll('.reg-step');
+      steps.forEach(function (s, i) {
+        if (i === index) {
+          s.classList.remove('exit');
+          s.classList.add('visible');
+        } else if (i === prev && prev !== index) {
+          s.classList.remove('visible');
+          s.classList.add('exit');
+          setTimeout(function () { s.classList.remove('exit'); }, 300);
+        } else {
+          s.classList.remove('visible', 'exit');
+        }
+      });
+
+      var dots = document.querySelectorAll('.track-dot');
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === index);
+        d.classList.toggle('done', i < index);
+      });
+
+      document.getElementById('reg-back-btn').style.display = index === 0 ? 'none' : '';
+      var nextBtn = document.getElementById('reg-next-btn');
+      nextBtn.textContent = index === REG_STEPS - 1 ? 'Create Account ✓' : 'Continue →';
+
+      var titles = [
+        'Begin your journey',
+        'Tell us about you',
+        index === 2 && regRole === 'company' ? 'Almost done!' : 'Academic profile'
+      ];
+      var subtitles = [
+        'Join the premium campus placement platform',
+        'We need a few details to get started',
+        regRole === 'company' ? 'One last step!' : 'Help recruiters find the right fit'
+      ];
+      document.getElementById('reg-title').textContent = titles[index];
+      document.getElementById('reg-subtitle').textContent = subtitles[index];
+    }
+
+    function validateRegStep(index) {
+      var alertWrap = document.getElementById('reg-alert-wrap');
+      alertWrap.innerHTML = '';
+      if (index === 0) { if (!regRole) { showAlert(alertWrap, 'Please select a role.', 'error'); return false; } }
+      if (index === 1) {
+        if (!document.getElementById('full_name').value.trim()) { showAlert(alertWrap, 'Full name is required.', 'error'); return false; }
+        if (!document.getElementById('reg-email').value.trim()) { showAlert(alertWrap, 'Email is required.', 'error'); return false; }
+        if (document.getElementById('reg-password').value.length < 6) { showAlert(alertWrap, 'Password must be at least 6 characters.', 'error'); return false; }
+        if (findUserByEmail(document.getElementById('reg-email').value.trim())) { showAlert(alertWrap, 'An account with this email already exists.', 'error'); return false; }
+      }
+      if (index === 2 && regRole === 'student') {
+        if (!document.getElementById('branch').value.trim()) { showAlert(alertWrap, 'Branch is required.', 'error'); return false; }
+        var cgpa = parseFloat(document.getElementById('cgpa').value);
+        if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) { showAlert(alertWrap, 'Valid CGPA (0–10) required.', 'error'); return false; }
+      }
+      return true;
+    }
+
+    document.getElementById('reg-next-btn').addEventListener('click', function () {
+      if (!validateRegStep(regStep)) return;
+      if (regStep < REG_STEPS - 1) {
+        updateRegStep(regStep + 1);
+      } else {
+        submitRegistration();
+      }
+    });
+
+    document.getElementById('reg-back-btn').addEventListener('click', function () {
+      if (regStep > 0) updateRegStep(regStep - 1);
+    });
+
+    document.querySelectorAll('.reg-role-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        regRole = card.dataset.role;
+        document.getElementById('user_role').value = regRole;
+        document.querySelectorAll('.reg-role-card').forEach(function (c) { c.classList.remove('selected'); });
+        card.classList.add('selected');
+        document.getElementById('academic-section').classList.toggle('show', regRole === 'student');
+        document.getElementById('academic-placeholder').style.display = regRole === 'company' ? 'block' : 'none';
+      });
+    });
+
+    function submitRegistration() {
+      var alertWrap = document.getElementById('reg-alert-wrap');
+      var result = registerUser({
+        fullName: document.getElementById('full_name').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        password: document.getElementById('reg-password').value,
+        userRole: regRole,
+        branch: document.getElementById('branch').value.trim(),
+        cgpa: document.getElementById('cgpa').value,
+        backlogs: document.getElementById('backlogs').value,
+      });
+      if (result.error) {
+        showAlert(alertWrap, result.error, 'error');
+        return;
+      }
+      document.getElementById('reg-form-area').style.display = 'none';
+      document.getElementById('reg-footer').style.display = 'none';
+      document.getElementById('reg-success').classList.add('show');
+      burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
+      setTimeout(function () {
+        pageTransition(getDashboardPath(result.user.user_role));
+      }, 1400);
+    }
+  </script>
+  <script src="js/audio-nav.js"></script>
+</body>
+</html>

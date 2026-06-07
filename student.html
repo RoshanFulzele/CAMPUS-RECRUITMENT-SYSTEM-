@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5e5ce6" />
+  <title>Student Hub | CampusRecruit</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-panel glass">
+        <div class="sidebar-brand">
+          <div class="siri-orb sm"></div>
+          <div>
+            <strong>CampusRecruit</strong>
+            <small id="user-role-label">Student Hub</small>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="student.html" data-page="overview">✦ Overview</a>
+          <a href="#internships" data-page="internships">💼 Internships</a>
+          <a href="#fulltime" data-page="fulltime">🏢 Full-time Jobs</a>
+          <a href="#applications" data-page="applications">📋 Applications</a>
+          <a href="#interviews" data-page="interviews">🎯 Interviews</a>
+          <a href="#ats" data-page="ats">🤖 AI Analysis</a>
+          <a href="#blogs" data-page="blogs">📝 Blogs & Tips</a>
+          <a href="#events" data-page="events">📅 Events</a>
+          <a href="#workshops" data-page="workshops">🔧 Workshops</a>
+          <a href="#mydata" data-page="mydata">📊 My Data</a>
+          <a href="#notifications" data-page="notifications" id="notif-nav">🔔 Notifications <span class="notif-badge" id="notif-badge" style="display:none">0</span></a>
+        </nav>
+        <div class="sidebar-user">
+          <div class="user-chip">
+            <div class="user-avatar" id="user-initials">PS</div>
+            <div>
+              <strong id="user-name">—</strong>
+              <small id="user-email">—</small>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <div id="unauthorized-banner" class="hidden" style="padding:1rem 1.5rem">
+        <div class="alert alert-warning glass">Access restricted — redirected to your dashboard.</div>
+      </div>
+
+      <div class="dashboard-hero glass animate-in">
+        <h1 id="greeting">Hello, Student</h1>
+        <p>Discover premium internship opportunities · Smart eligibility · One application profile</p>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="stats-row reveal" id="stats-grid"></div>
+        <section id="drives" class="reveal">
+
+          <div class="section-head section-header-row" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+            <div>
+              <h2>Internship Opportunities</h2>
+              <p id="drives-count">Loading drives from top companies…</p>
+            </div>
+          </div>
+          <div class="filters-bar" id="filters-bar"></div>
+          <div id="drives-grid" class="cards-grid"></div>
+          <div id="drives-empty" class="empty-state glass hidden">
+            <div class="empty-icon">◈</div>
+            <h3>No drives match your filter</h3>
+            <p>Try another category or check back soon.</p>
+          </div>
+        </section>
+
+        <section id="applications" style="margin-top:3rem" class="reveal reveal-delay-1">
+          <div class="section-head">
+            <h2>My Applications</h2>
+            <p>Track every stage of your internship pipeline</p>
+          </div>
+          <div id="applications-list"></div>
+          <div id="applications-empty" class="empty-state glass hidden">
+            <div class="empty-icon">◎</div>
+            <h3>No applications yet</h3>
+            <p>Complete the internship form on any drive to get started.</p>
+          </div>
+        </section>
+
+        <section id="ats-section" style="margin-top:3rem;display:none" class="page-section">
+          <div class="section-head">
+            <h2>AI Resume Analyzer</h2>
+            <p>ATS match score, missing keywords & actionable improvements</p>
+          </div>
+          <div id="ats-analyzer-container"></div>
+        </section>
+
+        <section id="interviews-section" style="margin-top:3rem;display:none" class="page-section">
+          <div class="section-head">
+            <h2>Interview Scheduler</h2>
+            <p>Book interview slots for your shortlisted applications</p>
+          </div>
+          <div id="interview-picker-container"></div>
+        </section>
+
+        <section id="fulltime-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head section-header-row" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+            <div>
+              <h2>Full-time Job Openings</h2>
+              <p id="fulltime-count">Loading full-time positions…</p>
+            </div>
+          </div>
+          <div class="filters-bar" id="fulltime-filters"></div>
+          <div id="fulltime-grid" class="cards-grid"></div>
+          <div id="fulltime-empty" class="empty-state glass hidden">
+            <div class="empty-icon">🏢</div>
+            <h3>No full-time positions available</h3>
+            <p>Check back soon for new opportunities.</p>
+          </div>
+        </section>
+
+        <section id="blogs-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head">
+            <h2>Blogs & Resources</h2>
+            <p>Tips, guides, and stories to help you land your dream role</p>
+          </div>
+          <div class="filters-bar" id="blog-filters"></div>
+          <div id="blogs-grid" class="cards-grid"></div>
+          <div id="blogs-empty" class="empty-state glass hidden">
+            <div class="empty-icon">📝</div>
+            <h3>No articles yet</h3>
+            <p>Check back soon for new content.</p>
+          </div>
+        </section>
+
+        <section id="events-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head">
+            <h2>Upcoming Events</h2>
+            <p>Workshops, tech talks, placement drives & more</p>
+          </div>
+          <div id="events-container"></div>
+          <div id="events-empty" class="empty-state glass hidden">
+            <div class="empty-icon">📅</div>
+            <h3>No upcoming events</h3>
+            <p>Events will appear here when announced.</p>
+          </div>
+        </section>
+
+        <section id="workshops-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head section-header-row" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+            <div>
+              <h2>Workshops & Seminars</h2>
+              <p>Register for skill-building workshops and seminars</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;align-items:center">
+            <div class="filter-tabs" id="ws-filter-tabs" style="display:flex;gap:0.375rem;flex-wrap:wrap">
+              <button class="filter-tab active" data-wsfilter="upcoming">Upcoming</button>
+              <button class="filter-tab" data-wsfilter="past">Past</button>
+              <button class="filter-tab" data-wsfilter="all">All</button>
+            </div>
+            <input type="text" id="ws-search" class="form-input" placeholder="Search workshops…" style="max-width:240px;font-size:0.8125rem;padding:0.5rem 0.75rem" />
+          </div>
+          <div id="workshops-container"></div>
+          <div id="workshops-empty" class="empty-state glass hidden">
+            <div class="empty-icon">🔧</div>
+            <h3>No workshops available</h3>
+            <p>Check back soon for upcoming workshops.</p>
+          </div>
+        </section>
+
+        <section id="mydata-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head">
+            <h2>📊 My Data</h2>
+            <p>Your registered workshops, applications, and export</p>
+          </div>
+          <div id="mydata-container"></div>
+        </section>
+
+        <section id="notifications-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head section-header-row" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+            <div>
+              <h2>Notifications</h2>
+              <span class="text-muted" id="notif-subtitle">Stay updated on your applications</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="mark-all-read-btn">Mark all read</button>
+          </div>
+          <div id="notifications-list"></div>
+          <div id="notifications-empty" class="empty-state glass hidden">
+            <div class="empty-icon">🔔</div>
+            <h3>All caught up!</h3>
+            <p>You have no unread notifications.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Internship application wizard -->
+  <div class="modal-overlay" id="apply-modal">
+    <div class="modal-panel wide glass">
+      <div class="modal-header">
+        <h2 id="apply-modal-title">Internship Application</h2>
+        <p id="apply-modal-desc">Complete all sections for a professional application</p>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="wizard-steps-label" id="wizard-labels"></div>
+      <div class="wizard-progress" id="wizard-bars"></div>
+      <div class="modal-body">
+        <div id="apply-alert"></div>
+        <input type="hidden" id="apply-job-id" />
+
+        <div id="apply-panel-0">
+          <div class="form-section-title">Personal information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-phone">Phone <span class="required">*</span></label>
+              <input type="tel" id="f-phone" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="form-group">
+              <label for="f-dob">Date of birth</label>
+              <input type="date" id="f-dob" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-city">Current city <span class="required">*</span></label>
+              <input type="text" id="f-city" placeholder="Bangalore" required />
+            </div>
+            <div class="form-group">
+              <label for="f-linkedin">LinkedIn / Portfolio URL</label>
+              <input type="url" id="f-linkedin" placeholder="https://linkedin.com/in/you" />
+            </div>
+          </div>
+        </div>
+
+        <div id="apply-panel-1" class="hidden">
+          <div class="form-section-title">Academic profile</div>
+          <div class="form-group">
+            <label for="f-university">University / College <span class="required">*</span></label>
+            <input type="text" id="f-university" placeholder="RV College of Engineering" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-year">Year of study</label>
+              <select id="f-year">
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option selected>4th Year</option>
+                <option>PG / Masters</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-semester">Semester</label>
+              <input type="text" id="f-semester" placeholder="8" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-branch">Branch <span class="required">*</span></label>
+              <input type="text" id="f-branch" placeholder="CSE" required />
+            </div>
+            <div class="form-group">
+              <label for="f-cgpa">CGPA <span class="required">*</span></label>
+              <input type="number" id="f-cgpa" step="0.01" min="0" max="10" required />
+            </div>
+            <div class="form-group">
+              <label for="f-backlogs">Active backlogs</label>
+              <input type="number" id="f-backlogs" min="0" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div id="apply-panel-2" class="hidden">
+          <div class="form-section-title">Skills & experience</div>
+          <div class="form-group">
+            <label for="f-technical">Technical skills <span class="required">*</span></label>
+            <textarea id="f-technical" placeholder="JavaScript, React, Python, SQL, DSA…" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="f-tools">Tools & platforms</label>
+            <input type="text" id="f-tools" placeholder="Git, Docker, AWS, Figma" />
+          </div>
+          <div class="form-group">
+            <label for="f-certifications">Certifications</label>
+            <input type="text" id="f-certifications" placeholder="AWS CP, Google Data Analytics" />
+          </div>
+          <div class="form-group">
+            <label for="f-projects">Key projects <span class="required">*</span></label>
+            <textarea id="f-projects" placeholder="Describe 2–3 projects with tech stack and impact" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="f-prior-internships">Prior internships / work</label>
+            <textarea id="f-prior-internships" placeholder="Company, role, duration, learnings"></textarea>
+          </div>
+        </div>
+
+        <div id="apply-panel-3" class="hidden">
+          <div class="form-section-title">Internship preferences</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-pref-duration">Preferred duration</label>
+              <select id="f-pref-duration">
+                <option>8 weeks</option>
+                <option>10 weeks</option>
+                <option selected>6 months</option>
+                <option>12 months</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-pref-mode">Work mode</label>
+              <select id="f-pref-mode">
+                <option value="onsite">On-site</option>
+                <option value="hybrid" selected>Hybrid</option>
+                <option value="remote">Remote</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-pref-location">Preferred location</label>
+              <input type="text" id="f-pref-location" placeholder="Bangalore" />
+            </div>
+            <div class="form-group">
+              <label for="f-stipend">Expected stipend (₹/month)</label>
+              <input type="text" id="f-stipend" placeholder="45000" />
+            </div>
+            <div class="form-group">
+              <label for="f-join-date">Earliest join date</label>
+              <input type="date" id="f-join-date" />
+            </div>
+          </div>
+        </div>
+
+        <div id="apply-panel-4" class="hidden">
+          <div class="form-section-title">Documents & statement</div>
+          <div class="form-group">
+            <label for="f-resume">Resume URL (Google Drive / PDF) <span class="required">*</span></label>
+            <input type="url" id="f-resume" placeholder="https://drive.google.com/..." required />
+          </div>
+          <div class="form-group">
+            <label for="f-portfolio">GitHub / Portfolio URL</label>
+            <input type="url" id="f-portfolio" placeholder="https://github.com/username" />
+          </div>
+          <div class="form-group">
+            <label for="f-why-company">Why do you want to join this company? <span class="required">*</span></label>
+            <textarea id="f-why-company" rows="4" placeholder="Min. 50 characters — show you've researched the role and company" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="f-career-goals">Career goals after this internship</label>
+            <textarea id="f-career-goals" rows="3" placeholder="Full-time conversion, specialization, etc."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="f-cover-letter">Additional notes</label>
+            <textarea id="f-cover-letter" rows="2" placeholder="Availability for assessments, relocation, etc."></textarea>
+          </div>
+        </div>
+
+        <div id="apply-panel-5" class="hidden">
+          <div class="form-section-title">Review & submit</div>
+          <div id="apply-review" class="glass" style="padding:1.25rem;border-radius:var(--radius-sm)"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-glass hidden" id="apply-back-btn">← Back</button>
+        <span></span>
+        <button type="button" class="btn btn-primary" id="apply-next-btn">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Job Detail Modal ── -->
+  <div class="modal-overlay" id="job-detail-modal">
+    <div class="modal-panel wide glass">
+      <div class="modal-header">
+        <h2 id="job-detail-title">Job Title</h2>
+        <p id="job-detail-company">Company</p>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="job-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ── Blog Read Modal ── -->
+  <div class="modal-overlay" id="blog-modal">
+    <div class="modal-panel wide glass">
+      <div class="modal-header">
+        <h2 id="blog-modal-title">Blog Title</h2>
+        <p id="blog-modal-meta">Author · Category · Read time</p>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="blog-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Workshop Registration Modal -->
+  <div class="modal-overlay" id="ws-modal-overlay">
+    <div class="modal-content" style="max-width:480px">
+      <button class="modal-close" data-close-modal="ws-modal-overlay">×</button>
+      <h3 id="ws-modal-title" style="margin-bottom:1.25rem;font-size:1.125rem">Register for Workshop</h3>
+      <div id="ws-form">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="ws-name" class="form-input" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="ws-email" class="form-input" placeholder="you@college.edu" required />
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input type="tel" id="ws-phone" class="form-input" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group">
+            <label>Branch</label>
+            <input type="text" id="ws-branch" class="form-input" placeholder="CSE, ECE, etc." />
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <select id="ws-year" class="form-input">
+              <option value="">Select year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+              <option>PG / Masters</option>
+            </select>
+          </div>
+        </div>
+        <p id="ws-form-msg" style="margin:0.5rem 0;font-size:0.8125rem"></p>
+        <button id="ws-submit-btn" onclick="submitWorkshopForm()" class="btn-shimmer" style="width:100%;margin-top:0.5rem">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999"></canvas>
+
+  <script>
+    window.__pdfjsFailed = false;
+    // Try primary CDN, fallback to secondary if it fails
+    var pdfScript = document.createElement('script');
+    pdfScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    pdfScript.onerror = function () {
+      // Fallback to jsDelivr
+      var fallback = document.createElement('script');
+      fallback.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+      fallback.onerror = function () { window.__pdfjsFailed = true; };
+      fallback.onload = function () {
+        try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'; } catch(e) {}
+      };
+      document.head.appendChild(fallback);
+    };
+    pdfScript.onload = function () {
+      try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; } catch(e) { window.__pdfjsFailed = true; }
+    };
+    document.head.appendChild(pdfScript);
+  </script>
+  <script src="js/storage.js"></script>
+  <script src="js/eligibility.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/application-form.js"></script>
+  <script src="js/ai-analyzer.js"></script>
+  <script src="js/interview-scheduler.js"></script>
+  <script src="js/student.js"></script>
+  <script>
+    // ───────── STUDENT APP ─────────
+    (function () {
+      var app = {
+        currentPage: 'overview',
+
+        init: function () {
+          var self = this;
+          document.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              e.preventDefault();
+              var page = link.dataset.page;
+              self.showPage(page);
+            });
+          });
+          var markBtn = document.getElementById('mark-all-read-btn');
+          if (markBtn) markBtn.addEventListener('click', function () {
+            if (confirm('Mark all notifications as read?')) {
+              var u = getCurrentUser();
+              if (u) { markAllNotificationsRead(u.id); }
+              self.renderNotifications();
+              self.updateNotifBadge();
+            }
+          });
+          // close modals
+          document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              this.closest('.modal-overlay').classList.remove('active');
+            });
+          });
+          document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+            overlay.addEventListener('click', function (e) {
+              if (e.target === this) this.classList.remove('active');
+            });
+          });
+          initCardTilt('.job-card-premium');
+
+          // Workshop filter tabs
+          var wsFilterTabs = document.getElementById('ws-filter-tabs');
+          if (wsFilterTabs) wsFilterTabs.addEventListener('click', function (e) {
+            var btn = e.target.closest('.filter-tab');
+            if (!btn) return;
+            document.querySelectorAll('#ws-filter-tabs .filter-tab').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            _wsFilter = btn.dataset.wsfilter;
+            if (app.currentPage === 'workshops') renderWorkshops();
+          });
+          var wsSearch = document.getElementById('ws-search');
+          if (wsSearch) wsSearch.addEventListener('input', function () {
+            _wsSearch = this.value.toLowerCase().trim();
+            if (app.currentPage === 'workshops') renderWorkshops();
+          });
+
+          loadUserAndInit();
+        }
+      };
+
+      function loadUserAndInit () {
+        var user = getCurrentUser();
+        if (!user || user.user_role !== 'student') {
+          var banner = document.getElementById('unauthorized-banner');
+          if (banner) banner.classList.remove('hidden');
+          return;
+        }
+        var nameEl = document.getElementById('user-name');
+        if (nameEl) nameEl.textContent = user.full_name;
+        var emailEl = document.getElementById('user-email');
+        if (emailEl) emailEl.textContent = user.email;
+        var initialsEl = document.getElementById('user-initials');
+        if (initialsEl) initialsEl.textContent = initials(user.full_name);
+        var greetEl = document.getElementById('greeting');
+        if (greetEl) greetEl.textContent = 'Hello, ' + (user.full_name || '').split(' ')[0];
+        app.showPage('overview');
+      }
+
+      app.showPage = function (page) {
+        var prev = this.currentPage;
+        this.currentPage = page;
+        // active nav
+        document.querySelectorAll('.sidebar-nav a').forEach(function (a) {
+          a.classList.toggle('active', a.dataset.page === page);
+        });
+
+        var user = getCurrentUser();
+
+        // All page sections
+        var sections = {
+          internships: document.getElementById('drives'),
+          fulltime: document.getElementById('fulltime-section'),
+          applications: document.getElementById('applications'),
+          ats: document.getElementById('ats-section'),
+          interviews: document.getElementById('interviews-section'),
+          blogs: document.getElementById('blogs-section'),
+          events: document.getElementById('events-section'),
+          workshops: document.getElementById('workshops-section'),
+          mydata: document.getElementById('mydata-section'),
+          notifications: document.getElementById('notifications-section')
+        };
+
+        var hero = document.querySelector('.dashboard-hero');
+        var isOverview = page === 'overview';
+
+        Object.keys(sections).forEach(function (key) {
+          var el = sections[key];
+          if (!el) return;
+          var shouldShow = key === page || (isOverview && (key === 'internships' || key === 'applications'));
+          if (shouldShow) {
+            el.style.display = '';
+            el.classList.remove('hiding');
+            el.classList.add('showing');
+            setTimeout(function () { el.classList.remove('showing'); }, 400);
+          } else {
+            el.classList.add('hiding');
+            setTimeout(function () { el.style.display = 'none'; el.classList.remove('hiding'); }, 300);
+          }
+        });
+
+        if (isOverview) {
+          hero.style.display = '';
+          hero.classList.remove('hiding');
+          hero.classList.add('showing');
+          setTimeout(function () { hero.classList.remove('showing'); }, 400);
+          renderStats(user);
+          renderInternshipGrid(user);
+          renderApplications(user);
+        } else {
+          hero.classList.add('hiding');
+          setTimeout(function () { hero.style.display = 'none'; hero.classList.remove('hiding'); }, 300);
+        }
+
+        if (page === 'internships') renderInternshipGrid(user);
+        if (page === 'fulltime') renderFulltimeGrid(user);
+        if (page === 'applications') renderApplications(user);
+        if (page === 'blogs') renderBlogs();
+        if (page === 'events') renderEvents();
+        if (page === 'workshops') renderWorkshops();
+        if (page === 'mydata') renderMyData();
+        if (page === 'notifications') { this.renderNotifications(); this.updateNotifBadge(); }
+        if (page === 'ats') initAtsPage(user);
+        if (page === 'interviews') initInterviewsPage(user);
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // re-trigger scroll reveal
+        if (window.initScrollReveal) initScrollReveal();
+      };
+
+      // ── Stats ──
+      function renderStats (user) {
+        var apps = getApplicationsByStudent(user.id);
+        var saved = getSavedJobs(user.id);
+        var notifCount = getUnreadNotificationCount(user.id);
+        var interviews = apps.filter(function (a) { return a.status === 'test_shortlist' || a.status === 'interviewing'; });
+        document.getElementById('stats-grid').innerHTML =
+          '<div class="stat-pill glass"><span class="stat-value" id="stat-apps">' + apps.length + '</span><span class="stat-label">Applications</span></div>' +
+          '<div class="stat-pill glass"><span class="stat-value" id="stat-saved">' + saved.length + '</span><span class="stat-label">Saved Jobs</span></div>' +
+          '<div class="stat-pill glass"><span class="stat-value" id="stat-interviews">' + interviews.length + '</span><span class="stat-label">Interviews</span></div>' +
+          '<div class="stat-pill glass"><span class="stat-value" id="stat-notifs" style="color:' + (notifCount > 0 ? 'var(--accent)' : 'inherit') + '">' + notifCount + '</span><span class="stat-label">Notifications</span></div>';
+      }
+
+      // ── Internships ──
+      function renderInternshipGrid (user) {
+        var allDrives = getAllJobs();
+        var internshipDrives = allDrives.filter(function (d) { return d.job_type === 'internship' || !d.job_type; });
+        document.getElementById('drives-count').textContent = internshipDrives.length + ' active internships';
+        renderFilterBar('filters-bar', internshipDrives, function (filtered) {
+          renderJobCards('drives-grid', 'drives-empty', filtered, user, 'internship');
+        });
+      }
+
+      // ── Full-time Jobs ──
+      function renderFulltimeGrid (user) {
+        var allDrives = getAllJobs();
+        var ftDrives = allDrives.filter(function (d) { return d.job_type === 'fulltime'; });
+        document.getElementById('fulltime-count').textContent = ftDrives.length + ' open positions';
+        renderFilterBar('fulltime-filters', ftDrives, function (filtered) {
+          renderJobCards('fulltime-grid', 'fulltime-empty', filtered, user, 'fulltime');
+        });
+      }
+
+      function renderFilterBar (containerId, drives, onFilter) {
+        var categories = ['All'];
+        drives.forEach(function (d) { if (d.category && categories.indexOf(d.category) === -1) categories.push(d.category); });
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        if (categories.length <= 1) { el.innerHTML = ''; onFilter(drives); return; }
+        var html = categories.map(function (c) {
+          return '<button type="button" class="filter-chip' + (c === 'All' ? ' active' : '') + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+        el.innerHTML = html;
+        el.querySelectorAll('.filter-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            el.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            var cat = chip.dataset.cat;
+            onFilter(cat === 'All' ? drives : drives.filter(function (d) { return d.category === cat; }));
+          });
+        });
+        onFilter(drives);
+      }
+
+      function renderJobCards (gridId, emptyId, drives, user, jtype) {
+        var grid = document.getElementById(gridId);
+        var empty = document.getElementById(emptyId);
+        if (!grid) return;
+        if (drives.length === 0) {
+          grid.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        var saved = getSavedJobs(user.id);
+        var savedIds = saved.map(function (s) { return s.job_id; });
+        grid.innerHTML = drives.map(function (d) {
+          var isSaved = savedIds.indexOf(d.id) !== -1;
+          var details = getStudentDetails(user.id) || { cgpa: 0, backlogs: 0, branch: '' };
+          var match = checkEligibility(details, d);
+          var badge = match.eligible
+            ? '<span class="eligibility-badge eligible">✓ Eligible</span>'
+            : '<span class="eligibility-badge ineligible">✗ ' + (match.reasons || ['Ineligible']).join(', ') + '</span>';
+          var companyName = getCompanyName(d.company_id);
+          var companyLogo = companyName.charAt(0).toUpperCase();
+          return '<div class="job-card-premium glass" data-job-id="' + d.id + '" data-type="' + jtype + '">' +
+            '<div class="job-card-top">' +
+            '  <div class="job-card-logo">' + companyLogo + '</div>' +
+            '  <button type="button" class="saved-star' + (isSaved ? ' saved' : '') + '" data-job-id="' + d.id + '" aria-label="Save job">★</button>' +
+            '</div>' +
+            '<div class="job-card-body">' +
+            '  <h3>' + escapeHtml(d.title) + '</h3>' +
+            '  <p class="job-company">' + escapeHtml(companyName) + '</p>' +
+            '  <div class="job-tags">' +
+            '    <span>' + escapeHtml(d.location || 'Remote') + '</span>' +
+            '    <span>₹' + escapeHtml(d.ctc || 'NA') + '</span>' +
+            '    <span>' + escapeHtml(d.category || 'General') + '</span>' +
+            '  </div>' +
+            '  <p class="job-desc">' + escapeHtml((d.description || '').substring(0, 120)) + '…</p>' +
+            '  ' + badge +
+            '</div>' +
+            '<div class="job-card-footer">' +
+            '  <button type="button" class="btn btn-glass btn-sm view-job-btn" data-job-id="' + d.id + '">View Details</button>' +
+            (match.eligible ? '<button type="button" class="btn btn-primary btn-sm apply-now-btn" data-job-id="' + d.id + '">Apply Now</button>' : '') +
+            '</div>' +
+            '</div>';
+        }).join('');
+
+        // Attach events
+        grid.querySelectorAll('.saved-star').forEach(function (star) {
+          star.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var jid = star.dataset.jobId;
+            toggleSaveJob(user.id, jid);
+            star.classList.toggle('saved');
+            renderStats(user);
+          });
+        });
+        grid.querySelectorAll('.view-job-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.dataset.jobId;
+            showJobDetail(id);
+          });
+        });
+        grid.querySelectorAll('.apply-now-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.dataset.jobId;
+            var job = getJobById(id);
+            if (job && user) openInternshipApplicationForm(job, user);
+          });
+        });
+        // card click also opens detail
+        grid.querySelectorAll('.job-card-premium').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('button')) return;
+            showJobDetail(card.dataset.jobId);
+          });
+        });
+        initCardTilt('.job-card-premium');
+      }
+
+      // ── Job Detail Modal ──
+      function showJobDetail (jobId) {
+        var job = getJobById(jobId);
+        if (!job) return;
+        document.getElementById('job-detail-title').textContent = job.title;
+        document.getElementById('job-detail-company').textContent = getCompanyName(job.company_id) + ' · ' + (job.location || 'Remote');
+        var body = document.getElementById('job-detail-body');
+        var stats = [
+          { label: 'Stipend/Salary', value: '₹' + escapeHtml(job.ctc || 'NA') },
+          { label: 'Category', value: escapeHtml(job.category || 'General') },
+          { label: 'Type', value: escapeHtml((job.job_type === 'fulltime' ? 'Full-time' : 'Internship') || 'Internship') },
+          { label: 'Duration', value: escapeHtml(job.duration || '6 months') },
+          { label: 'Positions', value: escapeHtml(job.positions || 'Multiple') },
+          { label: 'Deadline', value: escapeHtml(job.deadline || 'Rolling') }
+        ];
+        body.innerHTML =
+          '<div class="job-detail-grid">' +
+          stats.map(function (s) { return '<div class="detail-stat"><span class="detail-stat-label">' + s.label + '</span><span class="detail-stat-value">' + s.value + '</span></div>'; }).join('') +
+          '</div>' +
+          (job.description ? '<div class="detail-section"><h3>About this role</h3><p>' + escapeHtml(job.description) + '</p></div>' : '') +
+          (job.requirements ? '<div class="detail-section"><h3>Requirements</h3><ul>' + (Array.isArray(job.requirements) ? job.requirements.map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; }).join('') : '<li>' + escapeHtml(job.requirements) + '</li>') + '</ul></div>' : '') +
+          (job.skills ? '<div class="detail-section"><h3>Tech Stack & Skills</h3><div class="job-tags">' + (Array.isArray(job.skills) ? job.skills.map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join('') : '<span>' + escapeHtml(job.skills) + '</span>') + '</div></div>' : '') +
+          (job.eligibility ? '<div class="detail-section"><h3>Eligibility</h3><p>' + escapeHtml(job.eligibility) + '</p></div>' : '');
+        document.getElementById('job-detail-modal').classList.add('active');
+      }
+
+      // ── Applications ──
+      function renderApplications (user) {
+        var apps = getApplicationsByStudent(user.id);
+        var list = document.getElementById('applications-list');
+        var empty = document.getElementById('applications-empty');
+        if (apps.length === 0) {
+          list.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        var statusMap = {
+          'applied': { label: 'Applied', color: '#5e5ce6', icon: '📄' },
+          'shortlisted': { label: 'Shortlisted', color: '#ff9f0a', icon: '⭐' },
+          'test_shortlist': { label: 'Test Shortlist', color: '#64d2ff', icon: '📝' },
+          'interviewing': { label: 'Interviewing', color: '#30d158', icon: '🎯' },
+          'selected': { label: 'Selected', color: '#34c759', icon: '✅' },
+          'rejected': { label: 'Rejected', color: '#ff453a', icon: '❌' }
+        };
+        var stages = ['applied', 'shortlisted', 'test_shortlist', 'interviewing', 'selected'];
+        list.innerHTML = apps.map(function (app) {
+          var job = getJobById(app.job_id);
+          var currentIdx = stages.indexOf(app.status);
+          if (currentIdx === -1) currentIdx = 0;
+          var statusInfo = statusMap[app.status] || statusMap.applied;
+          return '<div class="application-card glass">' +
+            '<div class="app-card-header">' +
+            '  <div class="app-card-info">' +
+            '    <h3>' + (job ? escapeHtml(job.title) : 'Unknown Job') + '</h3>' +
+            '    <p>' + (job ? escapeHtml(getCompanyName(job.company_id)) : '') + '</p>' +
+            '  </div>' +
+            '  <span class="status-badge" style="background:' + statusInfo.color + '20;color:' + statusInfo.color + ';border:1px solid ' + statusInfo.color + '40">' + statusInfo.icon + ' ' + statusInfo.label + '</span>' +
+            '</div>' +
+            '<div class="app-timeline">' +
+            stages.map(function (s, i) {
+              var st = statusMap[s];
+              var done = i <= currentIdx;
+              var isCurrent = i === currentIdx;
+              return '<div class="timeline-step' + (done ? ' done' : '') + (isCurrent ? ' current' : '') + '">' +
+                '<div class="timeline-dot"></div>' +
+                '<span class="timeline-label">' + st.icon + ' ' + st.label + '</span>' +
+                '</div>';
+            }).join('') +
+            '</div>' +
+            '<div class="app-card-footer">' +
+            '  <small>Applied: ' + (app.created_at ? new Date(app.created_at).toLocaleDateString() : 'Recently') + '</small>' +
+            (app.status !== 'selected' && app.status !== 'rejected'
+              ? '<button type="button" class="btn btn-ghost btn-sm withdraw-btn" data-app-id="' + app.id + '">Withdraw</button>'
+              : '') +
+            '</div>' +
+            '</div>';
+        }).join('');
+
+        list.querySelectorAll('.withdraw-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (confirm('Are you sure you want to withdraw this application?')) {
+              var appId = btn.dataset.appId;
+              var result = withdrawApplication(appId, user.id);
+              if (result.error) {
+                alert(result.error);
+              } else {
+                renderApplications(user);
+                renderStats(user);
+                addNotification(user.id, 'application_withdrawn', 'Application withdrawn', 'student.html', 'You withdrew your application.');
+              }
+            }
+          });
+        });
+      }
+
+      // ── Blogs ──
+      function renderBlogs () {
+        var blogs = getAllBlogs();
+        var grid = document.getElementById('blogs-grid');
+        var empty = document.getElementById('blogs-empty');
+        if (blogs.length === 0) {
+          grid.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        var cats = ['All'];
+        blogs.forEach(function (b) { if (b.category && cats.indexOf(b.category) === -1) cats.push(b.category); });
+        var filterBar = document.getElementById('blog-filters');
+        filterBar.innerHTML = cats.map(function (c) {
+          return '<button type="button" class="filter-chip' + (c === 'All' ? ' active' : '') + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+
+        function renderFiltered (category) {
+          var filtered = category === 'All' ? blogs : blogs.filter(function (b) { return b.category === category; });
+          grid.innerHTML = filtered.map(function (b) {
+            return '<div class="blog-card glass" data-blog-id="' + b.id + '">' +
+              '<div class="blog-card-icon">' + (b.image || '📝') + '</div>' +
+              '<div class="blog-card-body">' +
+              '  <span class="blog-category">' + escapeHtml(b.category) + '</span>' +
+              '  <h3>' + escapeHtml(b.title) + '</h3>' +
+              '  <p>' + escapeHtml((b.excerpt || b.content || '').substring(0, 100)) + '…</p>' +
+              '  <div class="blog-meta">' +
+              '    <span>' + escapeHtml(b.author || 'CampusRecruit') + '</span>' +
+              '    <span>' + (b.read_time || '3 min') + '</span>' +
+              '  </div>' +
+              '</div>' +
+              '</div>';
+          }).join('');
+          grid.querySelectorAll('.blog-card').forEach(function (card) {
+            card.addEventListener('click', function () {
+              openBlog(card.dataset.blogId);
+            });
+          });
+        }
+
+        filterBar.querySelectorAll('.filter-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            filterBar.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            renderFiltered(chip.dataset.cat);
+          });
+        });
+        renderFiltered('All');
+      }
+
+      function openBlog (blogId) {
+        var blog = getBlogById(blogId);
+        if (!blog) return;
+        document.getElementById('blog-modal-title').textContent = blog.title;
+        document.getElementById('blog-modal-meta').textContent = (blog.author || 'CampusRecruit') + ' · ' + (blog.category || 'General') + ' · ' + (blog.read_time || '3 min read');
+        // Format content with paragraphs
+        var content = blog.content || '';
+        var formatted = content.split('\n').filter(function (l) { return l.trim(); }).map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('');
+        document.getElementById('blog-modal-body').innerHTML = '<div class="blog-content">' + formatted + '</div>';
+        document.getElementById('blog-modal').classList.add('active');
+      }
+
+      // ── Events ──
+      function renderEvents () {
+        var events = getAllEvents();
+        var container = document.getElementById('events-container');
+        var empty = document.getElementById('events-empty');
+        if (events.length === 0) {
+          container.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        container.innerHTML = '<div class="events-list">' + events.map(function (e) {
+          var typeColors = { workshop: '#5e5ce6', mock_interview: '#ff9f0a', tech_talk: '#64d2ff', placement_drive: '#30d158', general: '#bf5af2' };
+          var color = typeColors[e.type || 'general'] || '#5e5ce6';
+          return '<div class="event-card glass">' +
+            '<div class="event-date-box" style="background:' + color + '20;color:' + color + '">' +
+            '  <span class="event-date-day">' + (e.date ? new Date(e.date).getDate() : '—') + '</span>' +
+            '  <span class="event-date-month">' + (e.date ? new Date(e.date).toLocaleString('default', { month: 'short' }) : '') + '</span>' +
+            '</div>' +
+            '<div class="event-body">' +
+            '  <h3>' + escapeHtml(e.title) + '</h3>' +
+            '  <p>' + escapeHtml(e.description || '') + '</p>' +
+            '  <div class="event-meta">' +
+            '    <span>📅 ' + (e.date ? new Date(e.date).toLocaleDateString() : 'TBD') + '</span>' +
+            '    <span>⏰ ' + (e.time || 'TBD') + '</span>' +
+            '    <span>📍 ' + (e.location || 'Campus') + '</span>' +
+            '  </div>' +
+            '</div>' +
+            '</div>';
+        }).join('') + '</div>';
+      }
+
+      // ── Workshops ──
+      var _wsFilter = 'upcoming';
+      var _wsSearch = '';
+
+      function renderWorkshops() {
+        var user = getCurrentUser();
+        var workshops = getAllWorkshops();
+        var container = document.getElementById('workshops-container');
+        var empty = document.getElementById('workshops-empty');
+        if (!workshops) workshops = [];
+        var now = new Date().toISOString().slice(0, 10);
+        var filtered = workshops.filter(function (w) {
+          var matchSearch = !_wsSearch || w.title.toLowerCase().indexOf(_wsSearch) !== -1 || (w.description || '').toLowerCase().indexOf(_wsSearch) !== -1;
+          if (!matchSearch) return false;
+          if (_wsFilter === 'upcoming') return w.date >= now;
+          if (_wsFilter === 'past') return w.date < now;
+          return true;
+        });
+        filtered.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        container.innerHTML = '<div class="events-list">' + filtered.map(function (w, idx) {
+          var count = getWorkshopRegistrationCount(w.id);
+          var isRegistered = user ? isRegisteredForWorkshop(w.id, user.id) : false;
+          var isFull = count >= w.capacity;
+          var isPast = w.date < now;
+          var typeColor = w.type === 'seminar' ? '#64d2ff' : (w.type === 'mock_interview' ? '#ff9f0a' : (w.type === 'tech_talk' ? '#bf5af2' : '#5e5ce6'));
+          var typeIcon = w.type === 'seminar' ? '🎤' : (w.type === 'mock_interview' ? '🎯' : (w.type === 'tech_talk' ? '💻' : '🔧'));
+          var badgeColor = isFull ? '#ff453a' : (isRegistered ? '#30d158' : typeColor);
+          var badgeText = isFull ? 'Full' : (isRegistered ? 'Registered' : (isPast ? 'Past' : 'Open'));
+          var fillPct = Math.min(100, Math.round((count / w.capacity) * 100));
+          return '<div class="event-card glass" style="animation:fadeSlideUp 0.4s ease ' + (idx * 0.06) + 's both">' +
+            '<div class="event-date-box" style="background:' + typeColor + '20;color:' + typeColor + '">' +
+            '  <span class="event-date-day">' + (w.date ? new Date(w.date).getDate() : '—') + '</span>' +
+            '  <span class="event-date-month">' + (w.date ? new Date(w.date).toLocaleString('default', { month: 'short' }) : '') + '</span>' +
+            '</div>' +
+            '<div class="event-body">' +
+            '  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">' +
+            '    <span style="background:' + typeColor + '20;color:' + typeColor + ';border-radius:6px;padding:0.125rem 0.5rem;font-size:0.6875rem;font-weight:600">' + typeIcon + ' ' + escapeHtml(w.type.charAt(0).toUpperCase() + w.type.slice(1)) + '</span>' +
+            '    <span class="ws-badge" style="background:' + badgeColor + '20;color:' + badgeColor + ';border:1px solid ' + badgeColor + '40">' + badgeText + '</span>' +
+            '  </div>' +
+            '  <h3>' + escapeHtml(w.title) + '</h3>' +
+            '  <p>' + escapeHtml(w.description || '') + '</p>' +
+            '  <div class="event-meta">' +
+            '    <span>📅 ' + (w.date ? new Date(w.date).toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) : 'TBD') + '</span>' +
+            '    <span>⏰ ' + (w.time || 'TBD') + '</span>' +
+            '    <span>📍 ' + escapeHtml(w.location || 'Campus') + '</span>' +
+            '    <span>👤 ' + escapeHtml(w.instructor || 'TBD') + '</span>' +
+            '  </div>' +
+            '  <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem">' +
+            '    <div style="flex:1;display:flex;align-items:center;gap:0.5rem">' +
+            '      <div style="flex:1;height:4px;background:var(--border);border-radius:4px;overflow:hidden">' +
+            '        <div style="height:100%;width:' + fillPct + '%;background:' + (fillPct >= 100 ? '#ff453a' : typeColor) + ';border-radius:4px;transition:width 0.6s ease"></div>' +
+            '      </div>' +
+            '      <span style="font-size:0.6875rem;color:var(--ink-muted);white-space:nowrap">' + count + '/' + w.capacity + '</span>' +
+            '    </div>' +
+            (!isPast && !isFull && !isRegistered
+              ? '<button class="btn btn-shimmer" data-wsid="' + w.id + '" style="font-size:0.75rem;padding:0.375rem 1rem;min-width:80px">Register</button>'
+              : (isRegistered
+                ? '<button class="btn btn-ghost" data-wsid="' + w.id + '" style="font-size:0.75rem;padding:0.375rem 1rem;color:#ff453a;border:1px solid #ff453a40">Unregister</button>'
+                : (isPast ? '<span style="font-size:0.75rem;color:var(--ink-muted)">Ended</span>' : ''))) +
+            '  </div>' +
+            '</div>' +
+            '</div>';
+        }).join('') + '</div>';
+
+        container.querySelectorAll('.btn-shimmer[data-wsid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openWorkshopForm(this.dataset.wsid);
+          });
+        });
+        container.querySelectorAll('.btn-ghost[data-wsid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var wsid = this.dataset.wsid;
+            if (confirm('Unregister from this workshop?')) {
+              unregisterFromWorkshop(wsid, user.id);
+              showToast('Unregistered successfully', 'success');
+              renderWorkshops();
+            }
+          });
+        });
+      }
+
+      // ── Workshop Registration Form ──
+      var _currentWsId = null;
+      function openWorkshopForm(wsid) {
+        _currentWsId = wsid;
+        var ws = getWorkshopById(wsid);
+        if (!ws) return;
+        var user = getCurrentUser();
+        var overlay = document.getElementById('ws-modal-overlay');
+        var form = document.getElementById('ws-form');
+        if (!overlay) return;
+        overlay.classList.add('active');
+        document.getElementById('ws-modal-title').textContent = 'Register for: ' + ws.title;
+        // Pre-fill if user exists
+        if (user) {
+          document.getElementById('ws-name').value = user.full_name || '';
+          document.getElementById('ws-email').value = user.email || '';
+          document.getElementById('ws-phone').value = user.phone || '';
+          var sd = getStudentDetails(user.id);
+          if (sd) {
+            document.getElementById('ws-branch').value = sd.branch || '';
+            document.getElementById('ws-year').value = sd.year || '';
+          }
+        }
+        document.getElementById('ws-form-msg').textContent = '';
+        document.getElementById('ws-submit-btn').disabled = false;
+        document.getElementById('ws-submit-btn').textContent = 'Register';
+      }
+
+      function closeWorkshopForm() {
+        var overlay = document.getElementById('ws-modal-overlay');
+        if (overlay) overlay.classList.remove('active');
+      }
+
+      function submitWorkshopForm() {
+        var wsid = _currentWsId;
+        if (!wsid) return;
+        var user = getCurrentUser();
+        var data = {
+          full_name: document.getElementById('ws-name').value.trim(),
+          email: document.getElementById('ws-email').value.trim(),
+          phone: document.getElementById('ws-phone').value.trim(),
+          branch: document.getElementById('ws-branch').value.trim(),
+          year: document.getElementById('ws-year').value.trim(),
+        };
+        if (!data.full_name || !data.email || !data.phone) {
+          document.getElementById('ws-form-msg').textContent = 'Please fill all required fields.';
+          document.getElementById('ws-form-msg').style.color = '#ff453a';
+          return;
+        }
+        var result = registerForWorkshop(wsid, user.id, data);
+        if (result.error) {
+          document.getElementById('ws-form-msg').textContent = result.error;
+          document.getElementById('ws-form-msg').style.color = '#ff453a';
+          return;
+        }
+        document.getElementById('ws-form-msg').textContent = 'Registered successfully! ✓';
+        document.getElementById('ws-form-msg').style.color = '#30d158';
+        document.getElementById('ws-submit-btn').disabled = true;
+        document.getElementById('ws-submit-btn').textContent = '✓ Done';
+        addNotification(user.id, 'workshop_registration', 'You registered for "' + getWorkshopById(wsid).title + '"', '#workshops');
+        renderWorkshops();
+        setTimeout(closeWorkshopForm, 1500);
+      }
+      window.submitWorkshopForm = submitWorkshopForm;
+
+      // ── My Data ──
+      function renderMyData() {
+        var user = getCurrentUser();
+        if (!user) return;
+        var container = document.getElementById('mydata-container');
+        var wsRegs = getStudentWorkshops(user.id);
+        var apps = getApplicationsByStudent(user.id);
+        var saved = getSavedJobs(user.id);
+        var notifs = getNotifications(user.id);
+
+        container.innerHTML =
+          '<div class="stats-row" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem">' +
+          '  <div class="stat-pill glass" style="text-align:center"><span class="stat-value">' + apps.length + '</span><span class="stat-label">Applications</span></div>' +
+          '  <div class="stat-pill glass" style="text-align:center"><span class="stat-value">' + wsRegs.length + '</span><span class="stat-label">Workshops Registered</span></div>' +
+          '  <div class="stat-pill glass" style="text-align:center"><span class="stat-value">' + saved.length + '</span><span class="stat-label">Saved Jobs</span></div>' +
+          '  <div class="stat-pill glass" style="text-align:center"><span class="stat-value">' + notifs.length + '</span><span class="stat-label">Notifications</span></div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem">' +
+          '  <button class="btn btn-shimmer" onclick="exportMyWorkshops()" style="font-size:0.8125rem">📤 My Workshops (Excel)</button>' +
+          '  <button class="btn btn-shimmer" onclick="exportMyApplications()" style="font-size:0.8125rem">📤 My Applications (Excel)</button>' +
+          '</div>';
+
+        if (wsRegs.length > 0) {
+          container.innerHTML +=
+            '<h3 style="margin-bottom:0.75rem;font-size:1rem">🔧 Registered Workshops</h3>' +
+            '<div class="events-list">' + wsRegs.map(function (item) {
+              var w = item.workshop;
+              if (!w) return '';
+              return '<div class="event-card glass">' +
+                '<div class="event-body">' +
+                '  <h3>' + escapeHtml(w.title) + '</h3>' +
+                '  <div class="event-meta">' +
+                '    <span>📅 ' + (w.date ? new Date(w.date).toLocaleDateString() : 'TBD') + '</span>' +
+                '    <span>📍 ' + escapeHtml(w.location || 'Campus') + '</span>' +
+                '    <span>📋 Registered: ' + new Date(item.registration.registered_at).toLocaleString() + '</span>' +
+                '  </div>' +
+                '</div>' +
+                '</div>';
+            }).join('') + '</div>';
+        }
+
+        if (apps.length > 0) {
+          container.innerHTML +=
+            '<h3 style="margin:1.5rem 0 0.75rem;font-size:1rem">📋 My Applications</h3>' +
+            '<div class="events-list">' + apps.map(function (a) {
+              var job = getJobById(a.job_id);
+              var companyName = job ? getCompanyName(job.company_id) : '—';
+              var statusLabels = {
+                applied: '📩 Applied', shortlisted: '⭐ Shortlisted',
+                test_shortlist: '📝 Test Shortlist', interviewing: '🎯 Interviewing',
+                selected: '✅ Selected', rejected: '❌ Rejected'
+              };
+              return '<div class="event-card glass">' +
+                '<div class="event-body">' +
+                '  <h3>' + (job ? escapeHtml(job.title) : 'Unknown Job') + ' @ ' + escapeHtml(companyName) + '</h3>' +
+                '  <div class="event-meta">' +
+                '    <span>' + (statusLabels[a.status] || a.status) + '</span>' +
+                '    <span>📅 ' + new Date(a.created_at || a.applied_at).toLocaleDateString() + '</span>' +
+                '  </div>' +
+                '</div>' +
+                '</div>';
+            }).join('') + '</div>';
+        }
+
+        if (wsRegs.length === 0 && apps.length === 0) {
+          container.innerHTML += '<div class="empty-state glass"><div class="empty-icon">📊</div><h3>No data yet</h3><p>Register for workshops or apply to jobs to see your data here.</p></div>';
+        }
+      }
+
+      function exportMyWorkshops() {
+        var user = getCurrentUser();
+        if (!user) return;
+        var regs = getStudentWorkshops(user.id);
+        if (regs.length === 0) { alert('No workshop registrations.'); return; }
+        var headers = ['Workshop', 'Date', 'Time', 'Location', 'Instructor', 'Registered At'];
+        var rows = regs.map(function (item) {
+          var w = item.workshop;
+          return [w ? w.title : '—', w ? w.date : '—', w ? w.time : '—', w ? w.location : '—', w ? w.instructor : '—', new Date(item.registration.registered_at).toLocaleString()];
+        });
+        exportToCSV(headers, rows, 'my_workshops');
+      }
+      window.exportMyWorkshops = exportMyWorkshops;
+
+      function exportMyApplications() {
+        var user = getCurrentUser();
+        if (!user) return;
+        var apps = getApplicationsByStudent(user.id);
+        if (apps.length === 0) { alert('No applications.'); return; }
+        var headers = ['Job Title', 'Company', 'Status', 'Applied At'];
+        var rows = apps.map(function (a) {
+          var job = getJobById(a.job_id);
+          var companyName = job ? getCompanyName(job.company_id) : '—';
+          return [job ? job.title : '—', companyName, a.status, new Date(a.created_at || a.applied_at).toLocaleString()];
+        });
+        exportToCSV(headers, rows, 'my_applications');
+      }
+      window.exportMyApplications = exportMyApplications;
+
+      // ── Notifications ──
+      app.renderNotifications = function () {
+        var user = getCurrentUser();
+        if (!user) return;
+        var notifs = getNotifications(user.id);
+        var list = document.getElementById('notifications-list');
+        var empty = document.getElementById('notifications-empty');
+        if (notifs.length === 0) {
+          list.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          document.getElementById('notif-subtitle').textContent = 'No notifications yet';
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        document.getElementById('notif-subtitle').textContent = notifs.filter(function (n) { return !n.read; }).length + ' unread';
+        list.innerHTML = notifs.map(function (n) {
+          var icons = { application_update: '📋', interview_scheduled: '🎯', new_drive: '💼', application_withdrawn: '📄', general: '🔔' };
+          return '<div class="notif-card' + (n.read ? ' read' : '') + '" data-notif-id="' + n.id + '">' +
+            '<div class="notif-icon">' + (icons[n.type] || '🔔') + '</div>' +
+            '<div class="notif-body">' +
+            '  <strong>' + escapeHtml(n.message || 'Notification') + '</strong>' +
+            '  <p>' + escapeHtml(n.detail || '') + '</p>' +
+            '  <small>' + (n.created_at ? timeAgo(n.created_at) : '') + '</small>' +
+            '</div>' +
+            (n.read ? '' : '<div class="notif-unread-dot"></div>') +
+            '</div>';
+        }).join('');
+
+        list.querySelectorAll('.notif-card:not(.read)').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var nid = card.dataset.notifId;
+            markNotificationRead(nid);
+            card.classList.add('read');
+            card.querySelector('.notif-unread-dot') && card.querySelector('.notif-unread-dot').remove();
+            app.updateNotifBadge();
+            app.renderNotifications();
+          });
+        });
+      };
+
+      app.updateNotifBadge = function () {
+        var user = getCurrentUser();
+        if (!user) return;
+        var count = getUnreadNotificationCount(user.id);
+        var badge = document.getElementById('notif-badge');
+        if (count > 0) {
+          badge.textContent = count > 99 ? '99+' : count;
+          badge.style.display = '';
+        } else {
+          badge.style.display = 'none';
+        }
+      };
+
+      // ── ATS ──
+      function initAtsPage (user) {
+        var apps = getApplicationsByStudent(user.id);
+        var container = document.getElementById('ats-analyzer-container');
+        if (apps.length === 0) {
+          container.innerHTML = '<div class="scheduler-empty"><p>Apply to a job first to analyze your resume against it.</p></div>';
+          return;
+        }
+        var html = '<div class="form-group" style="margin-bottom:1rem">' +
+          '<label for="ats-job-select">Select a job to analyze against</label>' +
+          '<select id="ats-job-select" style="max-width:400px">';
+        apps.forEach(function (app) {
+          var job = getJobById(app.job_id);
+          if (job) html += '<option value="' + job.id + '">' + escapeHtml(job.title) + '</option>';
+        });
+        html += '</select></div><div id="ats-analyzer-target"></div>';
+        container.innerHTML = html;
+        renderAtsAnalyzer('ats-analyzer-target', apps[0].job_id, user.id);
+        document.getElementById('ats-job-select').addEventListener('change', function () {
+          renderAtsAnalyzer('ats-analyzer-target', this.value, user.id);
+        });
+      }
+
+      // ── Interviews ──
+      function initInterviewsPage (user) {
+        var apps = getApplicationsByStudent(user.id);
+        var shortlisted = apps.filter(function (a) {
+          return a.status === 'test_shortlist' || a.status === 'interviewing' || a.status === 'selected';
+        });
+        var container = document.getElementById('interview-picker-container');
+        if (shortlisted.length === 0) {
+          container.innerHTML = '<div class="scheduler-empty"><p>You have no shortlisted applications. Wait for recruiters to update your status.</p></div>';
+        } else if (shortlisted.length === 1) {
+          renderStudentSlotPicker('interview-picker-container', shortlisted[0].job_id, user.id);
+        } else {
+          var pickHtml =
+            '<div class="form-group" style="margin-bottom:1rem">' +
+            '  <label for="iv-job-select">Select a shortlisted job</label>' +
+            '  <select id="iv-job-select" style="max-width:400px">';
+          shortlisted.forEach(function (app) {
+            var job = getJobById(app.job_id);
+            if (job) pickHtml += '<option value="' + job.id + '">' + escapeHtml(job.title) + '</option>';
+          });
+          pickHtml += '</select></div><div id="iv-picker-target"></div>';
+          container.innerHTML = pickHtml;
+          renderStudentSlotPicker('iv-picker-target', shortlisted[0].job_id, user.id);
+          document.getElementById('iv-job-select').addEventListener('change', function () {
+            renderStudentSlotPicker('iv-picker-target', this.value, user.id);
+          });
+        }
+      }
+
+      // ── Helpers ──
+      function initials (name) {
+        return (name || '').split(' ').map(function (w) { return w[0]; }).join('').toUpperCase().substring(0, 2);
+      }
+
+      function escapeHtml (t) {
+        if (!t) return '';
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function timeAgo (ts) {
+        if (!ts) return '';
+        var diff = Date.now() - new Date(ts).getTime();
+        var mins = Math.floor(diff / 60000);
+        if (mins < 1) return 'just now';
+        if (mins < 60) return mins + 'm ago';
+        var hrs = Math.floor(mins / 60);
+        if (hrs < 24) return hrs + 'h ago';
+        var days = Math.floor(hrs / 24);
+        if (days < 7) return days + 'd ago';
+        return new Date(ts).toLocaleDateString();
+      }
+
+      // ── Init ──
+      app.init();
+      window.studentApp = app;
+    })();
+  </script>
+  <script src="js/audio-nav.js"></script>
+</body>
+</html>

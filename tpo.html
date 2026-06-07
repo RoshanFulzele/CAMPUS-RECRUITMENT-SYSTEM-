@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPO Command Center | CampusRecruit</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-panel glass">
+        <div class="sidebar-brand">
+          <div class="siri-orb sm"></div>
+          <div>
+            <strong>CampusRecruit</strong>
+            <small id="user-role-label">TPO Command</small>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="tpo.html" data-page="overview">✦ Command Center</a>
+          <a href="#drives" data-page="drives">◈ All Drives</a>
+          <a href="#placements" data-page="placements">◎ Placements</a>
+          <a href="#workshops" data-page="workshops">🔧 Workshops</a>
+          <a href="#database" data-page="database">🗄 Database</a>
+        </nav>
+        <div class="sidebar-user">
+          <div class="user-chip">
+            <div class="user-avatar" id="user-initials">RK</div>
+            <div>
+              <strong id="user-name">—</strong>
+              <small id="user-email">—</small>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <div class="dashboard-hero glass animate-in">
+        <h1>Placement Command Center</h1>
+        <p id="tpo-subtitle">Real-time analytics across all hiring partners</p>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="stats-row" id="stats-grid" style="position:relative;z-index:1"></div>
+
+        <section id="drives" class="page-section reveal">
+          <div class="section-head">
+            <h2>Active recruitment drives</h2>
+            <p id="drives-meta">—</p>
+          </div>
+          <div id="drives-grid" class="cards-grid"></div>
+        </section>
+
+        <section id="placements" style="margin-top:3rem" class="page-section reveal reveal-delay-1">
+          <div class="section-head">
+            <h2>Confirmed placements</h2>
+            <p>Students with selected status</p>
+          </div>
+          <div id="placements-list"></div>
+          <div id="placements-empty" class="empty-state glass hidden">
+            <div class="empty-icon">◎</div>
+            <h3>No placements yet</h3>
+          </div>
+        </section>
+
+        <section id="workshops" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head section-header-row" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+            <div>
+              <h2>Workshops & Seminars</h2>
+              <p>Manage workshops, view registrations</p>
+            </div>
+            <button class="btn btn-shimmer" onclick="openCreateWorkshop()">+ New Workshop</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;align-items:center">
+            <div class="filter-tabs" id="tpo-ws-filter-tabs" style="display:flex;gap:0.375rem;flex-wrap:wrap">
+              <button class="filter-tab active" data-tpowsfilter="upcoming">Upcoming</button>
+              <button class="filter-tab" data-tpowsfilter="past">Past</button>
+              <button class="filter-tab" data-tpowsfilter="all">All</button>
+            </div>
+            <input type="text" id="tpo-ws-search" class="form-input" placeholder="Search workshops…" style="max-width:240px;font-size:0.8125rem;padding:0.5rem 0.75rem" />
+          </div>
+          <div id="tpo-workshops-container"></div>
+          <div id="tpo-ws-empty" class="empty-state glass hidden">
+            <div class="empty-icon">🔧</div>
+            <h3>No workshops created yet</h3>
+            <p>Click "+ New Workshop" to create one.</p>
+          </div>
+        </section>
+
+        <section id="tpo-ws-registrations" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head">
+            <h2 id="tpo-ws-reg-title">Registrations</h2>
+            <p><a href="#" onclick="tpoApp.showPage('workshops');return false" style="color:var(--accent)">← Back to workshops</a></p>
+          </div>
+          <div id="tpo-ws-reg-container"></div>
+          <div id="tpo-ws-reg-empty" class="empty-state glass hidden">
+            <div class="empty-icon">📋</div>
+            <h3>No registrations yet</h3>
+          </div>
+        </section>
+
+        <div class="modal-overlay" id="tpo-ws-create-modal">
+          <div class="modal-content" style="max-width:520px">
+            <button class="modal-close" data-close-modal="tpo-ws-create-modal">×</button>
+            <h3 style="margin-bottom:1.25rem">Create New Workshop</h3>
+            <div class="form-group">
+              <label>Title *</label>
+              <input type="text" id="tpo-ws-title" class="form-input" placeholder="Resume Building Workshop" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="tpo-ws-desc" class="form-input" rows="3" placeholder="What will this workshop cover?"></textarea>
+            </div>
+            <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group">
+                <label>Date *</label>
+                <input type="date" id="tpo-ws-date" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label>Time</label>
+                <input type="time" id="tpo-ws-time" class="form-input" value="10:00" />
+              </div>
+            </div>
+            <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="tpo-ws-location" class="form-input" placeholder="Seminar Hall A" />
+              </div>
+              <div class="form-group">
+                <label>Capacity</label>
+                <input type="number" id="tpo-ws-capacity" class="form-input" value="30" min="1" />
+              </div>
+            </div>
+            <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group">
+                <label>Instructor</label>
+                <input type="text" id="tpo-ws-instructor" class="form-input" placeholder="Dr. Name" />
+              </div>
+              <div class="form-group">
+                <label>Type</label>
+                <select id="tpo-ws-type" class="form-input">
+                  <option value="workshop">Workshop</option>
+                  <option value="seminar">Seminar</option>
+                </select>
+              </div>
+            </div>
+            <p id="tpo-ws-form-msg" style="margin:0.5rem 0;font-size:0.8125rem"></p>
+            <button onclick="submitCreateWorkshop()" class="btn-shimmer" style="width:100%">Create Workshop</button>
+          </div>
+        </div>
+
+        <section id="database-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head">
+            <h2>🗄 Database Admin Panel</h2>
+            <p>All records — applicants, users, workshops, internships, and more</p>
+          </div>
+
+          <!-- Stats row -->
+          <div id="db-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:0.75rem;margin-bottom:1.5rem"></div>
+
+          <!-- Export bar -->
+          <div class="glass" style="padding:1rem;border-radius:var(--radius-lg);margin-bottom:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem">
+            <span style="font-weight:600;font-size:0.875rem">📤 Export All Data</span>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+              <button class="btn btn-shimmer" onclick="exportAllToExcel()" style="font-size:0.75rem;padding:0.375rem 0.75rem">📦 Export Everything (.csv)</button>
+              <button class="btn btn-ghost" onclick="exportTableToCSV('users')" style="font-size:0.75rem;padding:0.375rem 0.75rem">👤 Users</button>
+              <button class="btn btn-ghost" onclick="exportTableToCSV('jobs')" style="font-size:0.75rem;padding:0.375rem 0.75rem">💼 Jobs</button>
+              <button class="btn btn-ghost" onclick="exportApplicationsToCSV()" style="font-size:0.75rem;padding:0.375rem 0.75rem">📋 Applications</button>
+              <button class="btn btn-ghost" onclick="exportTableToCSV('workshops')" style="font-size:0.75rem;padding:0.375rem 0.75rem">🔧 Workshops</button>
+              <button class="btn btn-ghost" onclick="exportTableToCSV('events')" style="font-size:0.75rem;padding:0.375rem 0.75rem">📅 Events</button>
+            </div>
+          </div>
+
+          <!-- Tab bar for tables -->
+          <div class="glass" style="padding:0.5rem;border-radius:var(--radius-lg);margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:0.25rem">
+            <button class="db-tab active" data-dbtab="users" onclick="switchDbTab('users')">👤 Users</button>
+            <button class="db-tab" data-dbtab="jobs" onclick="switchDbTab('jobs')">💼 Jobs</button>
+            <button class="db-tab" data-dbtab="applications" onclick="switchDbTab('applications')">📋 Applications</button>
+            <button class="db-tab" data-dbtab="workshops" onclick="switchDbTab('workshops')">🔧 Workshops</button>
+            <button class="db-tab" data-dbtab="workshopRegistrations" onclick="switchDbTab('workshopRegistrations')">📋 Workshop Regs</button>
+            <button class="db-tab" data-dbtab="events" onclick="switchDbTab('events')">📅 Events</button>
+            <button class="db-tab" data-dbtab="blogs" onclick="switchDbTab('blogs')">📝 Blogs</button>
+            <button class="db-tab" data-dbtab="notifications" onclick="switchDbTab('notifications')">🔔 Notifications</button>
+            <button class="db-tab" data-dbtab="interviewSlots" onclick="switchDbTab('interviewSlots')">🎯 Interview Slots</button>
+            <button class="db-tab" data-dbtab="loginHistory" onclick="switchDbTab('loginHistory')">🔐 Login History</button>
+          </div>
+
+          <!-- Data table display -->
+          <div id="db-table-display" class="glass" style="padding:1.25rem;border-radius:var(--radius-lg);overflow:auto">
+            <div id="db-table-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+              <h3 id="db-table-title" style="font-size:1rem;margin:0">👤 Users</h3>
+              <button class="btn btn-shimmer" id="db-export-current-btn" onclick="exportCurrentDbTable()" style="font-size:0.75rem;padding:0.375rem 0.75rem">📤 Export Table</button>
+            </div>
+            <div id="db-table-body" style="overflow-x:auto;max-height:500px;overflow-y:auto">
+              <p style="color:var(--ink-muted);font-size:0.875rem">Loading...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Database detail modal -->
+        <div class="modal-overlay" id="db-detail-modal">
+          <div class="modal-content" style="max-width:90vw;max-height:85vh;overflow-y:auto">
+            <button class="modal-close" data-close-modal="db-detail-modal">×</button>
+            <h3 id="db-detail-title" style="margin-bottom:1rem">Table Data</h3>
+            <div id="db-detail-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tpo.js"></script>
+  <script>
+    var tpoApp = {
+      currentPage: 'overview',
+      init: function () {
+        var self = this;
+          document.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              e.preventDefault();
+              self.showPage(link.dataset.page);
+            });
+          });
+          // Workshop filter tabs
+          var tpoWsFilterTabs = document.getElementById('tpo-ws-filter-tabs');
+          if (tpoWsFilterTabs) tpoWsFilterTabs.addEventListener('click', function (e) {
+            var btn = e.target.closest('.filter-tab');
+            if (!btn) return;
+            document.querySelectorAll('#tpo-ws-filter-tabs .filter-tab').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            _tpoWsFilter = btn.dataset.tpowsfilter;
+            if (tpoApp.currentPage === 'workshops') renderTpoWorkshops();
+          });
+          var tpoWsSearch = document.getElementById('tpo-ws-search');
+          if (tpoWsSearch) tpoWsSearch.addEventListener('input', function () {
+            _tpoWsSearch = this.value.toLowerCase().trim();
+            if (tpoApp.currentPage === 'workshops') renderTpoWorkshops();
+          });
+          // Modal close handlers
+          document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var target = this.closest('.modal-overlay');
+              if (target) target.classList.remove('active');
+            });
+          });
+          document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+            overlay.addEventListener('click', function (e) {
+              if (e.target === this) this.classList.remove('active');
+            });
+          });
+      },
+      showPage: function (page) {
+        this.currentPage = page;
+        document.querySelectorAll('.sidebar-nav a').forEach(function (a) {
+          a.classList.toggle('active', a.dataset.page === page);
+        });
+        var sections = {
+          'drives': document.getElementById('drives'),
+          'placements': document.getElementById('placements'),
+          'workshops': document.getElementById('workshops'),
+          'database': document.getElementById('database-section'),
+        };
+        var hero = document.querySelector('.dashboard-hero');
+        var isOverview = page === 'overview';
+        Object.keys(sections).forEach(function (key) {
+          var el = sections[key];
+          if (!el) return;
+          var shouldShow = key === page || (isOverview);
+          if (shouldShow) {
+            el.style.display = '';
+            el.classList.remove('hiding');
+            el.classList.add('showing');
+            setTimeout(function () { el.classList.remove('showing'); }, 400);
+          } else {
+            el.classList.add('hiding');
+            setTimeout(function () { el.style.display = 'none'; el.classList.remove('hiding'); }, 300);
+          }
+        });
+        if (page === 'workshops') renderTpoWorkshops();
+        if (page === 'database') { renderDatabaseStats(); switchDbTab('users'); }
+        var regSection = document.getElementById('tpo-ws-registrations');
+        if (regSection) regSection.style.display = 'none';
+        if (isOverview) {
+          hero.style.display = '';
+          hero.classList.remove('hiding');
+          hero.classList.add('showing');
+          setTimeout(function () { hero.classList.remove('showing'); }, 400);
+        } else {
+          hero.style.display = 'none';
+        }
+      }
+    };
+    tpoApp.init();
+    initCardTilt('.stat-pill');
+
+    var _tpoWsFilter = 'upcoming';
+    var _tpoWsSearch = '';
+
+    function renderTpoWorkshops() {
+      var workshops = getAllWorkshops();
+      var container = document.getElementById('tpo-workshops-container');
+      var empty = document.getElementById('tpo-ws-empty');
+      var now = new Date().toISOString().slice(0, 10);
+      var filtered = workshops.filter(function (w) {
+        var matchSearch = !_tpoWsSearch || w.title.toLowerCase().indexOf(_tpoWsSearch) !== -1 || (w.description || '').toLowerCase().indexOf(_tpoWsSearch) !== -1;
+        if (!matchSearch) return false;
+        if (_tpoWsFilter === 'upcoming') return w.date >= now;
+        if (_tpoWsFilter === 'past') return w.date < now;
+        return true;
+      });
+      filtered.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        if (empty) empty.classList.remove('hidden');
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+      container.innerHTML = '<div class="events-list">' + filtered.map(function (w, idx) {
+        var count = getWorkshopRegistrationCount(w.id);
+        var typeColor = w.type === 'seminar' ? '#64d2ff' : (w.type === 'mock_interview' ? '#ff9f0a' : (w.type === 'tech_talk' ? '#bf5af2' : '#5e5ce6'));
+        var typeIcon = w.type === 'seminar' ? '🎤' : (w.type === 'mock_interview' ? '🎯' : (w.type === 'tech_talk' ? '💻' : '🔧'));
+        var fillPct = Math.min(100, Math.round((count / w.capacity) * 100));
+        return '<div class="event-card glass" style="animation:fadeSlideUp 0.4s ease ' + (idx * 0.06) + 's both">' +
+          '<div class="event-date-box" style="background:' + typeColor + '20;color:' + typeColor + '">' +
+          '  <span class="event-date-day">' + (w.date ? new Date(w.date).getDate() : '—') + '</span>' +
+          '  <span class="event-date-month">' + (w.date ? new Date(w.date).toLocaleString('default', { month: 'short' }) : '') + '</span>' +
+          '</div>' +
+          '<div class="event-body">' +
+          '  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">' +
+          '    <span style="background:' + typeColor + '20;color:' + typeColor + ';border-radius:6px;padding:0.125rem 0.5rem;font-size:0.6875rem;font-weight:600">' + typeIcon + ' ' + escapeHtml(w.type.charAt(0).toUpperCase() + w.type.slice(1)) + '</span>' +
+          '  </div>' +
+          '  <h3>' + escapeHtml(w.title) + '</h3>' +
+          '  <p>' + escapeHtml(w.description || '') + '</p>' +
+          '  <div class="event-meta">' +
+          '    <span>📅 ' + (w.date ? new Date(w.date).toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) : 'TBD') + '</span>' +
+          '    <span>⏰ ' + escapeHtml(w.time || 'TBD') + '</span>' +
+          '    <span>📍 ' + escapeHtml(w.location || 'Campus') + '</span>' +
+          '    <span>👤 ' + escapeHtml(w.instructor || 'TBD') + '</span>' +
+          '  </div>' +
+          '  <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem">' +
+          '    <div style="flex:1;display:flex;align-items:center;gap:0.5rem">' +
+          '      <div style="flex:1;height:4px;background:var(--border);border-radius:4px;overflow:hidden">' +
+          '        <div style="height:100%;width:' + fillPct + '%;background:' + (fillPct >= 100 ? '#ff453a' : typeColor) + ';border-radius:4px;transition:width 0.6s ease"></div>' +
+          '      </div>' +
+          '      <span style="font-size:0.6875rem;color:var(--ink-muted);white-space:nowrap">' + count + '/' + w.capacity + '</span>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div style="margin-top:0.75rem;display:flex;gap:0.5rem">' +
+          '    <button class="btn btn-ghost" style="font-size:0.75rem;padding:0.375rem 0.75rem" onclick="viewWorkshopRegistrations(\'' + w.id + '\')">📋 View (' + count + ')</button>' +
+          '    <button class="btn btn-ghost" style="font-size:0.75rem;padding:0.375rem 0.75rem;color:#ff453a" onclick="deleteTpoWorkshop(\'' + w.id + '\')">🗑 Delete</button>' +
+          '  </div>' +
+          '</div>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
+    function openCreateWorkshop() {
+      document.getElementById('tpo-ws-title').value = '';
+      document.getElementById('tpo-ws-desc').value = '';
+      document.getElementById('tpo-ws-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('tpo-ws-time').value = '10:00';
+      document.getElementById('tpo-ws-location').value = '';
+      document.getElementById('tpo-ws-capacity').value = '30';
+      document.getElementById('tpo-ws-instructor').value = '';
+      document.getElementById('tpo-ws-type').value = 'workshop';
+      document.getElementById('tpo-ws-form-msg').textContent = '';
+      document.getElementById('tpo-ws-create-modal').classList.add('active');
+    }
+
+    function submitCreateWorkshop() {
+      var title = document.getElementById('tpo-ws-title').value.trim();
+      var date = document.getElementById('tpo-ws-date').value;
+      if (!title || !date) {
+        document.getElementById('tpo-ws-form-msg').textContent = 'Title and date are required.';
+        document.getElementById('tpo-ws-form-msg').style.color = '#ff453a';
+        return;
+      }
+      addWorkshop({
+        title: title,
+        description: document.getElementById('tpo-ws-desc').value.trim(),
+        date: date,
+        time: document.getElementById('tpo-ws-time').value,
+        location: document.getElementById('tpo-ws-location').value.trim(),
+        capacity: document.getElementById('tpo-ws-capacity').value,
+        instructor: document.getElementById('tpo-ws-instructor').value.trim(),
+        type: document.getElementById('tpo-ws-type').value,
+      });
+      document.getElementById('tpo-ws-create-modal').classList.remove('active');
+      renderTpoWorkshops();
+    }
+
+    function viewWorkshopRegistrations(wsid) {
+      var ws = getWorkshopById(wsid);
+      if (!ws) return;
+      var titleEl = document.getElementById('tpo-ws-reg-title');
+      if (titleEl) titleEl.textContent = 'Registrations: ' + ws.title;
+      var regs = getWorkshopRegistrations(wsid);
+      var container = document.getElementById('tpo-ws-reg-container');
+      var empty = document.getElementById('tpo-ws-reg-empty');
+      if (regs.length === 0) {
+        if (container) container.innerHTML = '';
+        if (empty) empty.classList.remove('hidden');
+      } else {
+        if (empty) empty.classList.add('hidden');
+        if (container) container.innerHTML =
+          '<div style="display:flex;justify-content:flex-end;margin-bottom:0.75rem">' +
+          '  <button class="btn btn-shimmer" onclick="exportWorkshopRegistrationsToCSV(\'' + wsid + '\')" style="font-size:0.8125rem">📤 Export to Excel</button>' +
+          '</div>' +
+          '<div style="overflow-x:auto"><table class="ws-reg-table">' +
+          '<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Branch</th><th>Year</th><th>Registered At</th></tr></thead>' +
+          '<tbody>' + regs.map(function (r, i) {
+            return '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(r.full_name) + '</td><td>' + escapeHtml(r.email) + '</td><td>' + escapeHtml(r.phone) + '</td><td>' + escapeHtml(r.branch || '—') + '</td><td>' + escapeHtml(r.year || '—') + '</td><td>' + new Date(r.registered_at).toLocaleString() + '</td></tr>';
+          }).join('') + '</tbody></table></div>' +
+          '<p style="margin-top:0.75rem;font-size:0.8125rem;color:var(--ink-muted)">Total: ' + regs.length + ' / ' + ws.capacity + ' registered</p>';
+      }
+      var wsSection = document.getElementById('workshops');
+      var regSection = document.getElementById('tpo-ws-registrations');
+      if (wsSection) wsSection.style.display = 'none';
+      if (regSection) regSection.style.display = '';
+    }
+
+    function deleteTpoWorkshop(wsid) {
+      if (confirm('Delete this workshop and all its registrations?')) {
+        deleteWorkshop(wsid);
+        renderTpoWorkshops();
+      }
+    }
+
+    // ── Database Admin Panel ──
+    var _currentDbTable = 'users';
+
+    // Resolve foreign keys to human-readable values
+    function resolveId(col, val) {
+      if (val == null || val === '') return '—';
+      if (typeof val !== 'string' || !val.startsWith('id_')) return val;
+      var db = loadDb();
+      if (col === 'student_id' || col === 'studentId') {
+        var u = db.users.find(function (x) { return x.id === val; });
+        return u ? u.full_name + ' (' + u.email + ')' : val;
+      }
+      if (col === 'job_id' || col === 'jobId') {
+        var j = db.jobs.find(function (x) { return x.id === val; });
+        return j ? j.title : val;
+      }
+      if (col === 'company_id' || col === 'companyId') {
+        var c = db.users.find(function (x) { return x.id === val; });
+        return c ? c.full_name : val;
+      }
+      if (col === 'workshop_id' || col === 'workshopId') {
+        var w = db.workshops.find(function (x) { return x.id === val; });
+        return w ? w.title : val;
+      }
+      return val;
+    }
+
+    function renderDatabaseStats() {
+      var stats = getDatabaseStats();
+      var grid = document.getElementById('db-stats-grid');
+      var labels = {
+        users: 'Users', jobs: 'Jobs', applications: 'Applications',
+        interviewSlots: 'Interview Slots', blogs: 'Blogs', events: 'Events',
+        workshops: 'Workshops', workshopRegistrations: 'Workshop Regs',
+        notifications: 'Notifications', savedJobs: 'Saved Jobs',
+        atsHistory: 'ATS History', studentResumes: 'Student Resumes',
+        loginHistory: 'Login History'
+      };
+      var icons = {
+        users: '👤', jobs: '💼', applications: '📋', interviewSlots: '🎯',
+        blogs: '📝', events: '📅', workshops: '🔧', workshopRegistrations: '📋',
+        notifications: '🔔', savedJobs: '⭐', atsHistory: '🤖', studentResumes: '📄',
+        loginHistory: '🔐'
+      };
+      grid.innerHTML = Object.keys(stats).map(function (key) {
+        return '<div class="stat-pill glass" onclick="switchDbTab(\'' + key + '\')" style="cursor:pointer;text-align:center;transition:all 0.2s">' +
+          '<div style="font-size:1.25rem">' + (icons[key] || '📦') + '</div>' +
+          '<span class="stat-value" style="display:block;font-size:1.25rem">' + stats[key] + '</span>' +
+          '<span class="stat-label" style="display:block;margin-top:0.125rem;font-size:0.6875rem">' + (labels[key] || key) + '</span>' +
+          '</div>';
+      }).join('');
+    }
+
+    function switchDbTab(tableName) {
+      _currentDbTable = tableName;
+      document.querySelectorAll('.db-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.dbtab === tableName); });
+      renderDbTable(tableName);
+    }
+
+    function renderDbTable(tableName) {
+      var db = loadDb();
+      var data = db[tableName] || [];
+      var titleEl = document.getElementById('db-table-title');
+      var body = document.getElementById('db-table-body');
+      if (!titleEl || !body) return;
+
+      var labels = {
+        users: 'Users', jobs: 'Jobs', applications: 'Applications',
+        interviewSlots: 'Interview Slots', blogs: 'Blogs', events: 'Events',
+        workshops: 'Workshops', workshopRegistrations: 'Workshop Registrations',
+        notifications: 'Notifications', savedJobs: 'Saved Jobs',
+        atsHistory: 'ATS History', studentResumes: 'Student Resumes'
+      };
+      var icons = {
+        users: '👤', jobs: '💼', applications: '📋', interviewSlots: '🎯',
+        blogs: '📝', events: '📅', workshops: '🔧', workshopRegistrations: '📋',
+        notifications: '🔔', savedJobs: '⭐', atsHistory: '🤖', studentResumes: '📄'
+      };
+      titleEl.textContent = (icons[tableName] || '📦') + ' ' + (labels[tableName] || tableName) + ' (' + data.length + ' records)';
+
+      if (data.length === 0) {
+        body.innerHTML = '<div class="empty-state" style="padding:2rem"><div class="empty-icon">📭</div><h3>No records</h3><p>This table is empty.</p></div>';
+        return;
+      }
+
+      // Collect all unique keys
+      var allKeys = {};
+      data.forEach(function (row) { Object.keys(row).forEach(function (k) { allKeys[k] = true; }); });
+      var headers = Object.keys(allKeys);
+
+      // Human-readable column labels
+      var colLabels = {
+        id: 'ID',         student_id: 'Student ID', job_id: 'Job ID', company_id: 'Company ID',
+        workshop_id: 'Workshop ID', full_name: 'Full Name', email: 'Email', phone: 'Phone',
+        user_role: 'Role', branch: 'Branch', year: 'Year', cgpa: 'CGPA', backlogs: 'Backlogs',
+        university: 'University', title: 'Title', description: 'Description', status: 'Status',
+        date: 'Date', time: 'Time', location: 'Location', capacity: 'Capacity', instructor: 'Instructor',
+        type: 'Type', deadline: 'Deadline', password: 'Password', created_at: 'Created At',
+        registered_at: 'Registered At', applied_at: 'Applied At', updated_at: 'Updated At',
+        company_name: 'Company', name: 'Name', content: 'Content', category: 'Category',
+        author: 'Author', read_time: 'Read Time', message: 'Message', link: 'Link',
+        meeting_link: 'Meeting Link', start_time: 'Start Time', end_time: 'End Time',
+        score: 'ATS Score', student_name: 'Student Name', company_meta: 'Company Meta',
+        sector: 'Sector', initials: 'Initials', color: 'Color',
+        min_cgpa: 'Min CGPA', max_backlogs: 'Max Backlogs', allowed_branches: 'Allowed Branches',
+        job_type: 'Job Type', duration: 'Duration', mode: 'Mode',
+        eligibility_passed: 'Eligible', form_data: 'Form Data',
+        excerpt: 'Excerpt', image: 'Image', detail: 'Detail',
+        read: 'Read', round_type: 'Round Type', breakdown: 'Breakdown'
+      };
+
+      body.innerHTML =
+        '<table class="ws-reg-table" style="font-size:0.75rem">' +
+        '<thead><tr>' + headers.map(function (h) { return '<th title="' + escapeHtml(h) + '">' + escapeHtml(colLabels[h] || h) + '</th>'; }).join('') + '</tr></thead>' +
+        '<tbody>' + data.slice(0, 500).map(function (row) {
+          return '<tr>' + headers.map(function (h) {
+            var val = row[h];
+            if (val && typeof val === 'object') val = JSON.stringify(val).slice(0, 40) + '…';
+            var displayVal = resolveId(h, val);
+            var str = displayVal == null ? '—' : String(displayVal);
+            if (str.length > 60) str = str.slice(0, 57) + '…';
+            return '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escapeHtml(String(val == null ? '' : val)) + '">' + escapeHtml(str) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table>' +
+        (data.length > 500 ? '<p style="margin-top:0.5rem;font-size:0.75rem;color:var(--ink-muted)">Showing first 500 of ' + data.length + ' records.</p>' : '');
+    }
+
+    function exportCurrentDbTable() {
+      if (_currentDbTable === 'applications') { exportApplicationsToCSV(); return; }
+      if (_currentDbTable === 'workshopRegistrations') { exportTableToCSV('workshopRegistrations'); return; }
+      exportTableToCSV(_currentDbTable);
+    }
+
+    function exportAllToExcel() {
+      var db = loadDb();
+      var tables = {
+        users: 'Users', jobs: 'Jobs', applications: 'Applications',
+        workshops: 'Workshops', workshopRegistrations: 'Workshop Registrations',
+        events: 'Events', blogs: 'Blogs', notifications: 'Notifications',
+        interviewSlots: 'Interview Slots', savedJobs: 'Saved Jobs',
+        loginHistory: 'Login History'
+      };
+      var csvParts = [];
+      Object.keys(tables).forEach(function (key) {
+        var data = db[key] || [];
+        if (data.length === 0) { csvParts.push('=== ' + tables[key] + ' (empty) ===\n\n'); return; }
+        var headers = Object.keys(data[0]);
+        csvParts.push('=== ' + tables[key] + ' (' + data.length + ' records) ===');
+        csvParts.push(headers.join(','));
+        data.forEach(function (row) {
+          csvParts.push(headers.map(function (h) {
+            var v = row[h];
+            var s = String(v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : v));
+            if (s.indexOf(',') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1) return '"' + s.replace(/"/g, '""') + '"';
+            return s;
+          }).join(','));
+        });
+        csvParts.push('');
+      });
+      var blob = new Blob(['\uFEFF' + csvParts.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'full_database_export.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    function previewTable(tableName) {
+      var db = loadDb();
+      var data = db[tableName] || [];
+      var titleEl = document.getElementById('db-detail-title');
+      var bodyEl = document.getElementById('db-detail-body');
+      var modal = document.getElementById('db-detail-modal');
+      if (!titleEl || !bodyEl || !modal) return;
+      titleEl.textContent = (tableName.charAt(0).toUpperCase() + tableName.slice(1)) + ' (' + data.length + ' records)';
+
+      if (data.length === 0) {
+        bodyEl.innerHTML = '<p style="color:var(--ink-muted)">No data in this table.</p>';
+      } else {
+        var allKeys = {};
+        data.forEach(function (row) { Object.keys(row).forEach(function (k) { allKeys[k] = true; }); });
+        var headers = Object.keys(allKeys);
+        var colLabels = {
+          min_cgpa: 'Min CGPA', max_backlogs: 'Max Backlogs', allowed_branches: 'Allowed Branches',
+          job_type: 'Job Type', duration: 'Duration', mode: 'Mode',
+          eligibility_passed: 'Eligible', form_data: 'Form Data',
+          excerpt: 'Excerpt', image: 'Image', detail: 'Detail',
+        read: 'Read', round_type: 'Round Type', breakdown: 'Breakdown',
+        user_id: 'User ID', role: 'Role', user_agent: 'Browser/Device',
+        timestamp: 'Login Time', ip: 'IP Address', city: 'City',
+        region: 'Region', country: 'Country', org: 'ISP'
+        };
+        bodyEl.innerHTML =
+          '<div style="overflow-x:auto;max-height:60vh;overflow-y:auto"><table class="ws-reg-table">' +
+          '<thead><tr>' + headers.map(function (h) { return '<th>' + escapeHtml(colLabels[h] || h) + '</th>'; }).join('') + '</tr></thead>' +
+          '<tbody>' + data.slice(0, 200).map(function (row) {
+              return '<tr>' + headers.map(function (h) {
+              var val = row[h];
+              if (val && typeof val === 'object') val = JSON.stringify(val).slice(0, 50) + '…';
+              var displayVal = resolveId(h, val);
+              if (String(displayVal || '').length > 60) displayVal = String(displayVal).slice(0, 60) + '…';
+              return '<td style="font-size:0.75rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escapeHtml(displayVal == null ? '—' : String(displayVal)) + '</td>';
+            }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>' +
+          (data.length > 200 ? '<p style="margin-top:0.5rem;color:var(--ink-muted);font-size:0.8125rem">Showing first 200 of ' + data.length + ' records. <button class="btn btn-ghost" style="font-size:0.75rem" onclick="exportTableToCSV(\'' + tableName + '\')">Export all to CSV</button></p>' : '');
+      }
+      if (modal) modal.classList.add('active');
+    }
+  </script>
+  <script src="js/audio-nav.js"></script>
+</body>
+</html>

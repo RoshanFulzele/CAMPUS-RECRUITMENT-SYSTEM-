@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6c5ce7" />
+  <title>CampusRecruit — Premium Campus Placements</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .landing-page { background: #07070f; overflow-x: hidden; }
+    .landing-page::before {
+      content: ''; position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 40% at 10% 15%, rgba(108,92,231,0.1), transparent),
+        radial-gradient(ellipse 50% 35% at 85% 20%, rgba(168,85,247,0.08), transparent),
+        radial-gradient(ellipse 40% 30% at 70% 80%, rgba(6,182,212,0.06), transparent),
+        radial-gradient(ellipse 30% 25% at 30% 70%, rgba(236,72,153,0.04), transparent);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* Animated hero orbs */
+    .hero-orb {
+      position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0;
+    }
+    .hero-orb.h1 { width: 500px; height: 500px; background: rgba(108,92,231,0.08); top: -15%; left: -10%; animation: heroFloat1 25s ease-in-out infinite; }
+    .hero-orb.h2 { width: 400px; height: 400px; background: rgba(168,85,247,0.06); bottom: -10%; right: -8%; animation: heroFloat2 30s ease-in-out infinite; }
+    .hero-orb.h3 { width: 300px; height: 300px; background: rgba(6,182,212,0.05); top: 40%; left: 55%; animation: heroFloat3 20s ease-in-out infinite; }
+
+    @keyframes heroFloat1 {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(50px,-40px) scale(1.08); }
+      66% { transform: translate(-30px,30px) scale(0.95); }
+    }
+    @keyframes heroFloat2 {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(-40px,20px) scale(1.12); }
+    }
+    @keyframes heroFloat3 {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(25px,-25px) scale(1.06); }
+    }
+
+    /* Hero section */
+    .hero-cinematic {
+      min-height: 85vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 1.5rem 4rem;
+      position: relative; z-index: 1;
+      max-width: 800px; margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600;
+      background: rgba(108,92,231,0.08); border: 1px solid rgba(108,92,231,0.1);
+      color: #a78bfa; margin-bottom: 1.5rem;
+      animation: heroBadge 0.8s 0.1s ease forwards;
+      opacity: 0; transform: translateY(10px);
+    }
+
+    @keyframes heroBadge { to { opacity: 1; transform: translateY(0); } }
+
+    .hero-badge .pulse-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #30d158; animation: livePulse 1.5s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 800; font-family: var(--font-display);
+      letter-spacing: -0.05em; line-height: 1.05;
+      background: linear-gradient(135deg, #f1f1f7 0%, #a78bfa 35%, #6c5ce7 55%, #22d3ee 80%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: heroTitle 1s 0.2s ease forwards;
+      opacity: 0; transform: translateY(30px);
+    }
+
+    @keyframes heroTitle { to { opacity: 1; transform: translateY(0); } }
+
+    .hero-sub {
+      font-size: 1.125rem; color: var(--ink-soft);
+      margin-top: 1.25rem; max-width: 560px;
+      line-height: 1.7;
+      animation: heroFade 1s 0.4s ease forwards;
+      opacity: 0; transform: translateY(20px);
+    }
+
+    @keyframes heroFade { to { opacity: 1; transform: translateY(0); } }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center; margin-top: 2.5rem;
+      animation: heroFade 1s 0.6s ease forwards;
+      opacity: 0; transform: translateY(20px);
+    }
+
+    .hero-actions .btn {
+      padding: 1rem 2rem; font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .hero-actions .btn-primary {
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      box-shadow: 0 4px 30px rgba(108,92,231,0.35);
+    }
+
+    .hero-actions .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 50px rgba(108,92,231,0.5);
+    }
+
+    .hero-actions .btn-glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--ink-soft);
+    }
+
+    .hero-actions .btn-glass:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--ink);
+      transform: translateY(-3px);
+    }
+
+    /* Floating decorative elements */
+    .hero-decor {
+      position: absolute; pointer-events: none; font-size: 2rem;
+      animation: decorFloat ease-in-out infinite;
+    }
+
+    .hero-decor.d1 { top: 20%; left: 5%; animation-duration: 6s; font-size: 1.5rem; }
+    .hero-decor.d2 { top: 60%; right: 8%; animation-duration: 8s; animation-delay: 1s; font-size: 1.25rem; }
+    .hero-decor.d3 { top: 30%; right: 15%; animation-duration: 7s; animation-delay: 2s; font-size: 1rem; }
+    .hero-decor.d4 { bottom: 25%; left: 12%; animation-duration: 9s; animation-delay: 0.5s; font-size: 1.75rem; }
+
+    @keyframes decorFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+      50% { transform: translateY(-20px) rotate(10deg); opacity: 0.8; }
+    }
+
+    /* Section divider */
+    .section-divider {
+      text-align: center; padding: 2rem 1.5rem 0.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .section-divider h2 {
+      font-size: 2rem; font-weight: 800; font-family: var(--font-display);
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #f1f1f7, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-divider p {
+      color: var(--ink-soft); font-size: 0.9375rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Feature cards with 3D hover */
+    .features-3d {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem; max-width: 1000px; margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+      position: relative; z-index: 1;
+    }
+
+    .feature-3d-card {
+      padding: 2rem; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.4s ease;
+      perspective: 800px;
+      opacity: 0; transform: translateY(30px);
+    }
+
+    .feature-3d-card:nth-child(1) { animation: cardStagger 0.7s 0.1s ease forwards; }
+    .feature-3d-card:nth-child(2) { animation: cardStagger 0.7s 0.2s ease forwards; }
+    .feature-3d-card:nth-child(3) { animation: cardStagger 0.7s 0.3s ease forwards; }
+
+    @keyframes cardStagger { to { opacity: 1; transform: translateY(0); } }
+
+    .feature-3d-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2), 0 0 40px rgba(108,92,231,0.08);
+      border-color: rgba(108,92,231,0.15);
+    }
+
+    .feature-3d-card .feat-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .feature-3d-card h3 {
+      font-size: 1.0625rem; font-weight: 700; font-family: var(--font-display);
+      color: var(--ink); margin-bottom: 0.5rem;
+    }
+
+    .feature-3d-card p {
+      font-size: 0.875rem; color: var(--ink-soft); line-height: 1.6;
+    }
+
+    /* Premium demo section */
+    .demo-section-cinematic {
+      max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem;
+      position: relative; z-index: 1;
+    }
+
+    .demo-grid-premium {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .demo-card-cinematic {
+      padding: 2rem; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(20px);
+    }
+
+    .demo-card-cinematic:nth-child(1) { animation: cardStagger 0.7s 0.15s ease forwards; }
+    .demo-card-cinematic:nth-child(2) { animation: cardStagger 0.7s 0.3s ease forwards; }
+    .demo-card-cinematic:nth-child(3) { animation: cardStagger 0.7s 0.45s ease forwards; }
+
+    .demo-card-cinematic::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(108,92,231,0.04), transparent);
+      pointer-events: none;
+    }
+
+    .demo-card-cinematic::after {
+      content: ''; position: absolute; top: -30%; right: -30%;
+      width: 150%; height: 150%;
+      background: radial-gradient(circle, rgba(108,92,231,0.06), transparent 70%);
+      pointer-events: none; transition: opacity 0.5s;
+    }
+
+    .demo-card-cinematic:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.2), 0 0 60px rgba(108,92,231,0.1);
+      border-color: rgba(108,92,231,0.15);
+    }
+
+    .demo-card-cinematic .role-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(108,92,231,0.12); color: #a78bfa;
+      border: 1px solid rgba(108,92,231,0.1);
+      margin-bottom: 1rem;
+    }
+
+    .demo-card-cinematic h3 {
+      font-size: 1.125rem; font-weight: 700; font-family: var(--font-display);
+      color: var(--ink); margin-bottom: 0.35rem;
+    }
+
+    .demo-card-cinematic .demo-desc {
+      font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1rem; line-height: 1.5;
+    }
+
+    .demo-card-cinematic .demo-creds {
+      font-family: monospace; font-size: 0.7rem;
+      color: var(--ink-muted); margin-bottom: 1rem;
+      padding: 0.5rem 0.75rem; border-radius: 8px;
+      background: rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .demo-card-cinematic .btn {
+      transition: all 0.3s ease;
+    }
+
+    .demo-card-cinematic .btn-primary {
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      box-shadow: 0 4px 20px rgba(108,92,231,0.2);
+    }
+
+    .demo-card-cinematic .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108,92,231,0.35);
+    }
+
+    .live-counter {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 600; color: var(--ink-soft);
+      margin-top: 1.5rem;
+    }
+
+    .live-counter .num {
+      font-size: 1.25rem; font-weight: 700; font-family: var(--font-display);
+      color: #a78bfa;
+    }
+
+    .hero-scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--ink-muted); font-size: 0.625rem; text-transform: uppercase;
+      letter-spacing: 0.1em;
+      animation: heroFade 1s 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 1.5px solid var(--ink-muted);
+      border-bottom: 1.5px solid var(--ink-muted);
+      transform: rotate(45deg);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: rotate(45deg) translate(0,0); }
+      50% { transform: rotate(45deg) translate(4px,4px); }
+    }
+  </style>
+</head>
+<body class="landing-page">
+  <div class="hero-orb h1" id="hero-orb1"></div>
+  <div class="hero-orb h2" id="hero-orb2"></div>
+  <div class="hero-orb h3" id="hero-orb3"></div>
+
+  <header class="site-header" style="background:rgba(7,7,15,0.5);border-bottom:none">
+    <div class="container">
+      <a href="index.html" class="brand" style="font-size:1.0625rem">
+        <div class="siri-orb sm" style="width:32px;height:32px;box-shadow:0 0 20px rgba(108,92,231,0.3)"></div>
+        CampusRecruit
+      </a>
+      <div>
+        <a href="login.html" class="btn btn-ghost" style="font-size:0.875rem">Sign in</a>
+        <a href="register.html" class="btn btn-primary" style="margin-left:0.5rem;font-size:0.875rem;padding:0.6rem 1.25rem">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-cinematic">
+      <div class="hero-decor d1" id="decor1">✦</div>
+      <div class="hero-decor d2" id="decor2">◈</div>
+      <div class="hero-decor d3" id="decor3">◎</div>
+      <div class="hero-decor d4" id="decor4">⚡</div>
+
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Live now — 8+ companies hiring
+      </div>
+
+      <h1 class="hero-title">
+        Your campus career,<br />beautifully coordinated
+      </h1>
+
+      <p class="hero-sub">
+        Premium placement platform with AI-powered resume analysis, smart eligibility checks, and real-time recruitment pipeline — all in one stunning experience.
+      </p>
+
+      <div class="hero-actions">
+        <a href="login.html" class="btn btn-primary btn-lg">Launch app →</a>
+        <a href="#demo" class="btn btn-glass btn-lg">Explore demo</a>
+      </div>
+
+      <div class="live-counter">
+        <span class="pulse-dot" style="width:5px;height:5px;background:#30d158;border-radius:50%;animation:livePulse 1.5s ease-in-out infinite;display:inline-block"></span>
+        <span class="num counter" data-target="17">0</span> active roles ·
+        <span class="num counter" data-target="8">0</span> hiring partners
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal" id="demo">
+      <h2>Try it instantly</h2>
+      <p>One-click demo accounts — no signup required</p>
+    </div>
+
+    <section class="demo-section-cinematic reveal reveal-delay-1">
+      <div class="demo-grid-premium">
+        <div class="demo-card-cinematic">
+          <span class="role-badge">🎓 Student</span>
+          <h3>Priya Sharma</h3>
+          <p class="demo-desc">CSE · 8.2 CGPA · AI resume analysis · Full internship form</p>
+          <div class="demo-creds">student@demo.com · demo123</div>
+          <button type="button" class="btn btn-primary btn-block" data-demo-login="student@demo.com">Enter Student Hub</button>
+        </div>
+        <div class="demo-card-cinematic">
+          <span class="role-badge">🏢 Company</span>
+          <h3>TechCorp / Razorpay / MS…</h3>
+          <p class="demo-desc">8 hiring partners · Kanban pipeline · Interview scheduler</p>
+          <div class="demo-creds">hr@techcorp.demo · demo123</div>
+          <button type="button" class="btn btn-primary btn-block" data-demo-login="hr@techcorp.demo">Enter Company Portal</button>
+        </div>
+        <div class="demo-card-cinematic">
+          <span class="role-badge">📊 TPO Admin</span>
+          <h3>Dr. Rajesh Kumar</h3>
+          <p class="demo-desc">Placement analytics · Highest package · Live drives overview</p>
+          <div class="demo-creds">tpo@college.demo · demo123</div>
+          <button type="button" class="btn btn-primary btn-block" data-demo-login="tpo@college.demo">Enter Command Center</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal reveal-delay-2">
+      <h2>Everything you need</h2>
+      <p>Built for students, recruiters, and placement officers</p>
+    </div>
+
+    <section class="features-3d reveal reveal-delay-3">
+      <div class="feature-3d-card">
+        <div class="feat-icon">🎯</div>
+        <h3>AI Resume Analysis</h3>
+        <p>Upload your resume (PDF or TXT) and get instant ATS match scores, missing keywords, and actionable improvements tailored to each job description.</p>
+      </div>
+      <div class="feature-3d-card">
+        <div class="feat-icon">📋</div>
+        <h3>Kanban Pipeline</h3>
+        <p>Drag and drop applicants through stages — Applied → Aptitude → Interview → Selected. Real-time updates with optimistic UI and automatic rollback.</p>
+      </div>
+      <div class="feature-3d-card">
+        <div class="feat-icon">📅</div>
+        <h3>Smart Scheduling</h3>
+        <p>Recruiters create 30-min interview blocks with one click. Students pick available slots and book instantly with automated confirmation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="position:relative;z-index:1">
+    Runs 100% in your browser ·
+    <button type="button" id="reset-demo-btn">Reset & upgrade demo data</button>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    seedDemoData();
+    redirectIfLoggedIn();
+
+    // Mouse-reactive decor elements (subtle parallax)
+    document.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 2;
+      var y = (e.clientY / window.innerHeight - 0.5) * 2;
+      var d1 = document.getElementById('decor1');
+      var d2 = document.getElementById('decor2');
+      var d3 = document.getElementById('decor3');
+      var d4 = document.getElementById('decor4');
+      if (d1) d1.style.transform = 'translate(' + (x * 16) + 'px, ' + (y * 12) + 'px)';
+      if (d2) d2.style.transform = 'translate(' + (x * -12) + 'px, ' + (y * -16) + 'px)';
+      if (d3) d3.style.transform = 'translate(' + (x * 8) + 'px, ' + (y * -10) + 'px)';
+      if (d4) d4.style.transform = 'translate(' + (x * -14) + 'px, ' + (y * 8) + 'px)';
+    });
+
+    // Smooth demo login with page transition
+    document.querySelectorAll("[data-demo-login]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var result = quickLogin(btn.dataset.demoLogin);
+        if (result.error) {
+          showToast(result.error, "error");
+          return;
+        }
+        pageTransition(getDashboardPath(result.user.user_role));
+      });
+    });
+
+    // 3D tilt on feature cards
+    initCardTilt('.feature-3d-card');
+
+    document.getElementById("reset-demo-btn").addEventListener("click", function () {
+      if (confirm("Reset all data and load the premium demo catalog?")) {
+        resetDemoData();
+        showToast("Premium demo loaded!", "success");
+        setTimeout(function () { location.reload(); }, 1000);
+      }
+    });
+
+    document.querySelectorAll('.counter').forEach(function (el) {
+      var target = parseInt(el.dataset.target, 10);
+      if (target > 0) animateCounter(el, target, '');
+    });
+  </script>
+  <script src="js/audio-nav.js"></script>
+</body>
+</html>

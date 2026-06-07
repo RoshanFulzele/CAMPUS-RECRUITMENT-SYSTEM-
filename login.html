@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | CampusRecruit</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .auth-page { background: #07070f; overflow: hidden; position: relative; }
+
+    .bg-orb-signin {
+      position: fixed; border-radius: 50%; filter: blur(80px);
+      pointer-events: none; z-index: 0; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .bg-orb-signin.o1 { width: 400px; height: 400px; background: rgba(108,92,231,0.1); top: -5%; left: -8%; }
+    .bg-orb-signin.o2 { width: 350px; height: 350px; background: rgba(168,85,247,0.08); bottom: -5%; right: -8%; }
+    .bg-orb-signin.o3 { width: 250px; height: 250px; background: rgba(6,182,212,0.06); top: 40%; left: 55%; }
+
+    .login-stage {
+      width: 100%; max-width: 420px;
+      padding: 2rem 2rem 2.5rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(40px) saturate(1.2);
+      -webkit-backdrop-filter: blur(40px) saturate(1.2);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+      position: relative; overflow: hidden;
+      animation: premiumScaleIn 0.6s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    .login-stage::before {
+      content: '';
+      position: absolute; top: -50%; right: -30%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(108,92,231,0.1), transparent);
+      pointer-events: none;
+    }
+
+    .login-brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2rem;
+      animation: premiumSlideUp 0.5s 0.1s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    .login-brand .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: white; font-weight: 700;
+      box-shadow: 0 4px 16px rgba(108,92,231,0.3);
+      animation: premiumBreathe 4s ease-in-out infinite;
+    }
+
+    .login-brand span {
+      font-weight: 700; font-size: 1rem;
+      font-family: var(--font-display); color: var(--ink);
+    }
+
+    .login-headline { margin-bottom: 1.75rem; }
+    .login-headline h1 {
+      font-size: 1.5rem; font-weight: 700;
+      font-family: var(--font-display); color: var(--ink);
+      letter-spacing: -0.03em;
+      animation: premiumSlideUp 0.5s 0.2s var(--spring) forwards;
+      opacity: 0;
+    }
+    .login-headline p {
+      font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.35rem;
+      animation: premiumSlideUp 0.5s 0.3s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    /* Floating label field */
+    .fl-field {
+      position: relative; margin-bottom: 1.25rem;
+      animation: premiumSlideUp 0.5s 0.35s var(--spring) forwards;
+      opacity: 0;
+    }
+    .fl-field:nth-child(2) { animation-delay: 0.4s; }
+
+    .fl-field input {
+      width: 100%; padding: 1.1rem 1rem 0.5rem;
+      font-size: 0.9375rem; font-family: var(--font-body);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      color: var(--ink);
+      transition: all 0.35s var(--ease-smooth);
+      outline: none;
+    }
+
+    .fl-field input:hover {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .fl-field input:focus {
+      border-color: rgba(108,92,231,0.2);
+      background: rgba(108,92,231,0.03);
+      box-shadow: 0 0 0 4px rgba(108,92,231,0.06), 0 0 30px rgba(108,92,231,0.02);
+    }
+
+    .fl-field label {
+      position: absolute; left: 1rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem; color: var(--ink-muted);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-smooth);
+      font-family: var(--font-body);
+      background: transparent;
+      padding: 0 0.2rem;
+    }
+
+    .fl-field.is-floating label,
+    .fl-field input:focus + label {
+      top: 0.35rem; transform: translateY(0);
+      font-size: 0.65rem; color: #a78bfa;
+      font-weight: 600; letter-spacing: 0.03em;
+    }
+
+    .fl-field input:focus + label {
+      color: #a78bfa;
+    }
+
+    .fl-field .fl-bar {
+      position: absolute; bottom: 0; left: 50%;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #6c5ce7, #a855f7);
+      border-radius: 999px;
+      transition: all 0.4s var(--ease-smooth);
+      transform: translateX(-50%);
+    }
+
+    .fl-field input:focus ~ .fl-bar {
+      width: 80%;
+    }
+
+    .login-submit {
+      margin-top: 1.5rem;
+      animation: premiumSlideUp 0.5s 0.5s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    .login-submit button {
+      width: 100%; padding: 0.9rem;
+      font-size: 0.9375rem; font-weight: 600;
+      font-family: var(--font-body);
+      border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #6c5ce7, #a855f7, #6c5ce7);
+      background-size: 200% 200%;
+      color: white; cursor: pointer;
+      transition: all 0.4s var(--spring);
+      box-shadow: 0 4px 24px rgba(108,92,231,0.3);
+      position: relative; overflow: hidden;
+      animation: premiumShimmer 4s ease-in-out infinite;
+    }
+
+    .login-submit button:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 8px 40px rgba(108,92,231,0.45);
+    }
+
+    .login-submit button:active { transform: scale(0.97); }
+
+    .login-submit button.is-loading {
+      pointer-events: none; opacity: 0.7;
+      animation: none;
+    }
+
+    .login-alert-wrap {
+      min-height: 0;
+      transition: all 0.4s ease;
+      animation: premiumSlideDown 0.4s var(--spring) forwards;
+    }
+
+    .login-alert-wrap .alert {
+      animation: shakeErr 0.4s ease;
+    }
+
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .login-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 1.5rem 0 1rem;
+      animation: premiumSlideUp 0.5s 0.55s var(--spring) forwards;
+      opacity: 0;
+    }
+    .login-divider::before, .login-divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    }
+    .login-divider span {
+      font-size: 0.625rem; font-weight: 700; text-transform: uppercase;
+      color: var(--ink-muted); letter-spacing: 0.08em;
+    }
+
+    .demo-grid-login {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      animation: premiumSlideUp 0.6s 0.65s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    .demo-card-sm {
+      display: flex; align-items: center; gap: 0.625rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer;
+      transition: all 0.35s var(--spring);
+      font-family: var(--font-body); color: var(--ink-soft); font-size: 0.75rem;
+      text-align: left; position: relative; overflow: hidden;
+    }
+
+    .demo-card-sm::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(108,92,231,0.03));
+      opacity: 0; transition: opacity 0.35s ease;
+    }
+
+    .demo-card-sm:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(108,92,231,0.12);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .demo-card-sm:hover::after { opacity: 1; }
+
+    .demo-card-sm:active { transform: scale(0.96); }
+
+    .demo-card-sm .demo-avatar {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.625rem; color: white;
+      flex-shrink: 0; transition: all 0.4s var(--spring);
+    }
+
+    .demo-card-sm:hover .demo-avatar {
+      transform: scale(1.1) rotate(-5deg);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .demo-card-sm .demo-name {
+      font-weight: 600; color: var(--ink);
+      display: block; font-size: 0.75rem;
+    }
+
+    .demo-card-sm .demo-role {
+      font-size: 0.6rem; color: var(--ink-muted);
+    }
+
+    .login-footer {
+      text-align: center; margin-top: 1.5rem;
+      animation: premiumSlideUp 0.5s 0.75s var(--spring) forwards;
+      opacity: 0;
+    }
+    .login-footer a {
+      font-size: 0.8125rem; color: var(--ink-muted);
+      transition: color 0.3s ease;
+    }
+    .login-footer a:hover { color: #a78bfa; }
+    .login-footer .sep { color: var(--ink-muted); margin: 0 0.5rem; }
+
+    .login-success-overlay {
+      position: absolute; inset: 0;
+      background: rgba(7,7,15,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-radius: inherit;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.6s ease;
+      z-index: 10;
+    }
+
+    .login-success-overlay.show {
+      opacity: 1; pointer-events: all;
+    }
+
+    .login-success-overlay .check-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(48,209,88,0.12);
+      border: 2px solid rgba(48,209,88,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #30d158;
+      animation: successBounce 0.7s var(--spring) forwards;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes successBounce {
+      0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+      60% { transform: scale(1.25) rotate(3deg); }
+      80% { transform: scale(0.95) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .login-success-overlay h2 {
+      color: var(--ink); font-family: var(--font-display);
+      font-size: 1.25rem; font-weight: 700;
+      animation: premiumSlideUp 0.5s 0.3s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    .login-success-overlay p {
+      color: var(--ink-soft); font-size: 0.875rem;
+      margin-top: 0.25rem;
+      animation: premiumSlideUp 0.5s 0.4s var(--spring) forwards;
+      opacity: 0;
+    }
+
+    @keyframes premiumScaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes premiumSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes premiumSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes premiumBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes premiumShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="bg-orb-signin o1" id="orb1"></div>
+  <div class="bg-orb-signin o2" id="orb2"></div>
+  <div class="bg-orb-signin o3" id="orb3"></div>
+
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;position:relative;z-index:1">
+    <div class="login-stage">
+      <div class="login-brand">
+        <div class="brand-icon">CR</div>
+        <span>CampusRecruit</span>
+      </div>
+
+      <div class="login-headline">
+        <h1>Welcome back</h1>
+        <p>Sign in to your placement hub</p>
+      </div>
+
+      <div id="login-alert-wrap" class="login-alert-wrap"></div>
+
+      <form id="login-form">
+        <div class="fl-field">
+          <input type="email" id="email" required autocomplete="email" />
+          <label for="email">Email address</label>
+          <div class="fl-bar"></div>
+        </div>
+
+        <div class="fl-field">
+          <input type="password" id="password" required autocomplete="current-password" />
+          <label for="password">Password</label>
+          <div class="fl-bar"></div>
+        </div>
+
+        <div class="login-submit">
+          <button type="submit" id="login-btn">Sign In</button>
+        </div>
+      </form>
+
+      <div class="login-divider"><span>Quick demo access</span></div>
+
+      <div class="demo-grid-login" id="demo-grid">
+        <button type="button" class="demo-card-sm" data-demo-login="student@demo.com">
+          <div class="demo-avatar" style="background:linear-gradient(135deg,#6c5ce7,#a855f7)">PS</div>
+          <div><span class="demo-name">Priya</span><span class="demo-role">Student · CSE</span></div>
+        </button>
+        <button type="button" class="demo-card-sm" data-demo-login="hr@techcorp.demo">
+          <div class="demo-avatar" style="background:linear-gradient(135deg,#06b6d4,#22d3ee)">TC</div>
+          <div><span class="demo-name">TechCorp</span><span class="demo-role">Company · SaaS</span></div>
+        </button>
+        <button type="button" class="demo-card-sm" data-demo-login="tpo@college.demo">
+          <div class="demo-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">RK</div>
+          <div><span class="demo-name">Dr.Rajesh</span><span class="demo-role">TPO · Admin</span></div>
+        </button>
+        <button type="button" class="demo-card-sm" data-demo-login="campus@razorpay.demo">
+          <div class="demo-avatar" style="background:linear-gradient(135deg,#0C2451,#1a3a7a)">RZ</div>
+          <div><span class="demo-name">Razorpay</span><span class="demo-role">Company · Fintech</span></div>
+        </button>
+      </div>
+
+      <div class="login-footer">
+        <a href="register.html">Create account</a>
+        <span class="sep">·</span>
+        <a href="index.html">Home</a>
+      </div>
+
+      <div class="login-success-overlay" id="login-success">
+        <div class="check-circle">✓</div>
+        <h2>Welcome back!</h2>
+        <p>Redirecting to your dashboard...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    seedDemoData();
+    redirectIfLoggedIn();
+
+    // Floating labels
+    document.querySelectorAll('.fl-field input').forEach(function (input) {
+      function update() {
+        input.parentElement.classList.toggle('is-floating', input.value.length > 0);
+      }
+      input.addEventListener('input', update);
+      update();
+
+      // Also set floating state on focus if has value (for auto-fill)
+      input.addEventListener('focus', function () {
+        if (input.value.length > 0) input.parentElement.classList.add('is-floating');
+      });
+    });
+
+    // Mouse-reactive orbs
+    document.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 2;
+      var y = (e.clientY / window.innerHeight - 0.5) * 2;
+      document.getElementById('orb1').style.transform = 'translate(' + (x * 20) + 'px, ' + (y * 15) + 'px)';
+      document.getElementById('orb2').style.transform = 'translate(' + (x * -15) + 'px, ' + (y * -20) + 'px)';
+      document.getElementById('orb3').style.transform = 'translate(' + (x * 10) + 'px, ' + (y * -10) + 'px)';
+    });
+
+    // Login form
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var alertWrap = document.getElementById('login-alert-wrap');
+      var btn = document.getElementById('login-btn');
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+
+      btn.classList.add('is-loading');
+      var origHtml = btn.innerHTML;
+      btn.textContent = 'Signing in...';
+
+      setTimeout(function () {
+        var result = loginUser(email, password);
+        if (result.error) {
+          alertWrap.innerHTML = '<div class="alert alert-error">' + result.error + '</div>';
+          btn.classList.remove('is-loading');
+          btn.textContent = 'Sign In';
+          document.getElementById('password').value = '';
+          return;
+        }
+        alertWrap.innerHTML = '';
+        document.getElementById('login-success').classList.add('show');
+        burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
+        setTimeout(function () {
+          pageTransition(getDashboardPath(result.user.user_role));
+        }, 1200);
+      }, 500);
+    });
+
+    // Demo quick login
+    document.querySelectorAll('[data-demo-login]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var alertWrap = document.getElementById('login-alert-wrap');
+        var result = quickLogin(btn.dataset.demoLogin);
+        if (result.error) {
+          alertWrap.innerHTML = '<div class="alert alert-error">' + result.error + '</div>';
+          return;
+        }
+        document.getElementById('login-success').classList.add('show');
+        burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
+        setTimeout(function () {
+          pageTransition(getDashboardPath(result.user.user_role));
+        }, 1000);
+      });
+    });
+  </script>
+  <script src="js/audio-nav.js"></script>
+</body>
+</html>

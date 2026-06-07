@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Portal | CampusRecruit</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-panel glass">
+        <div class="sidebar-brand">
+          <div class="siri-orb sm" id="company-orb"></div>
+          <div>
+            <strong>CampusRecruit</strong>
+            <small id="user-role-label">Company Portal</small>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="company.html" data-page="overview">✦ Overview</a>
+          <a href="#jobs" data-page="jobs">◈ Postings</a>
+          <a href="#applicants" data-page="applicants">◎ Applicants</a>
+          <a href="#pipeline" data-page="pipeline">📋 Pipeline</a>
+          <a href="#schedule" data-page="schedule">📅 Schedule</a>
+          <a href="#blogs" data-page="blogs">📝 Recruitment Blogs</a>
+        </nav>
+        <div class="sidebar-user">
+          <div class="user-chip">
+            <div class="user-avatar" id="user-initials">CO</div>
+            <div>
+              <strong id="user-name">—</strong>
+              <small id="user-email">—</small>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <div id="unauthorized-banner" class="hidden" style="padding:1rem 1.5rem">
+        <div class="alert alert-warning glass">Access restricted.</div>
+      </div>
+
+      <div class="dashboard-hero glass animate-in">
+        <h1 id="company-title">Company Portal</h1>
+        <p>Manage internship postings and review full student applications</p>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="stats-row reveal" id="stats-grid"></div>
+
+        <section id="jobs" style="margin-top:3rem" class="reveal">
+          <div class="section-head section-header-row" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+            <div>
+              <h2>Your Job Postings</h2>
+              <p id="jobs-count">Manage your internship and full-time openings</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="open-job-modal">+ Post New</button>
+          </div>
+          <div id="jobs-grid" class="cards-grid"></div>
+          <div id="jobs-empty" class="empty-state glass hidden">
+            <div class="empty-icon">◈</div>
+            <h3>No postings yet</h3>
+            <p>Create your first job posting to start receiving applications.</p>
+          </div>
+        </section>
+
+        <section id="applicants" style="margin-top:3rem" class="reveal reveal-delay-1">
+          <div class="section-head">
+            <h2>Applicant pipeline</h2>
+            <p>Full internship forms · Update status in one click</p>
+          </div>
+          <div id="applicants-list"></div>
+          <div id="applicants-empty" class="empty-state glass hidden">
+            <div class="empty-icon">◎</div>
+            <h3>No applicants yet</h3>
+            <p>Applications appear here with complete student profiles.</p>
+          </div>
+        </section>
+
+        <section id="pipeline-section" style="margin-top:3rem;display:none" class="page-section">
+          <div class="section-head">
+            <h2>Kanban Recruitment Pipeline</h2>
+            <p>Drag & drop cards to move applicants through stages</p>
+          </div>
+          <div id="kanban-container"></div>
+        </section>
+
+        <section id="schedule-section" style="margin-top:3rem;display:none" class="page-section">
+          <div class="section-head">
+            <h2>Interview Schedule Manager</h2>
+            <p>Create and manage interview time slots for your job postings</p>
+          </div>
+          <div id="scheduler-container"></div>
+        </section>
+
+        <section id="blogs-section" style="margin-top:3rem;display:none" class="page-section reveal">
+          <div class="section-head">
+            <h2>Recruitment Blogs & Resources</h2>
+            <p>Tips, guides, and insights for recruiters and students</p>
+          </div>
+          <div class="filters-bar" id="blog-filters"></div>
+          <div id="blogs-grid" class="cards-grid"></div>
+          <div id="blogs-empty" class="empty-state glass hidden">
+            <div class="empty-icon">📝</div>
+            <h3>No articles yet</h3>
+            <p>Check back soon for new content.</p>
+          </div>
+        </section>
+
+        <!-- Blog Read Modal -->
+        <div class="modal-overlay" id="blog-modal">
+          <div class="modal-panel wide glass">
+            <div class="modal-header">
+              <h2 id="blog-modal-title">Blog Title</h2>
+              <p id="blog-modal-meta">Author · Category · Read time</p>
+              <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+            </div>
+            <div class="modal-body" id="blog-modal-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="job-modal">
+    <div class="modal-panel glass">
+      <div class="modal-header">
+        <h2>Post new opportunity</h2>
+        <p id="job-modal-step-desc">Step 1 — Role details</p>
+        <button type="button" class="modal-close" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <div id="job-alert"></div>
+        <div id="job-step-panel-1">
+          <div class="form-group">
+            <label for="job-title">Title</label>
+            <input type="text" id="job-title" required />
+          </div>
+          <div class="form-group">
+            <label for="job-description">Description</label>
+            <textarea id="job-description" required rows="4"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-type">Type</label>
+              <select id="job-type">
+                <option value="internship">Internship</option>
+                <option value="fulltime">Full-time</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="job-ctc">Package / Stipend</label>
+              <input type="text" id="job-ctc" required placeholder="₹50,000 / month" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-duration">Duration</label>
+              <input type="text" id="job-duration" value="6 months" />
+            </div>
+            <div class="form-group">
+              <label for="job-mode">Mode</label>
+              <select id="job-mode">
+                <option value="hybrid">Hybrid</option>
+                <option value="onsite">On-site</option>
+                <option value="remote">Remote</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="job-location">Location</label>
+              <input type="text" id="job-location" value="Bangalore" />
+            </div>
+          </div>
+        </div>
+        <div id="job-step-panel-2" class="hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-min-cgpa">Min CGPA</label>
+              <input type="number" id="job-min-cgpa" step="0.1" value="7" />
+            </div>
+            <div class="form-group">
+              <label for="job-max-backlogs">Max backlogs</label>
+              <input type="number" id="job-max-backlogs" value="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="job-branches">Branches (comma or ALL)</label>
+            <input type="text" id="job-branches" placeholder="CSE, IT, ECE" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-glass hidden" id="job-back-btn">← Back</button>
+        <span></span>
+        <button type="button" class="btn btn-primary" id="job-next-btn">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/kanban.js"></script>
+  <script src="js/interview-scheduler.js"></script>
+  <script src="js/company.js"></script>
+  <script>
+    var companyApp = {
+      currentPage: 'overview',
+
+      init: function () {
+        var self = this;
+        document.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var page = link.dataset.page;
+            self.showPage(page);
+          });
+        });
+      },
+
+      showPage: function (page) {
+        var prev = this.currentPage;
+        this.currentPage = page;
+        document.querySelectorAll('.sidebar-nav a').forEach(function (a) {
+          a.classList.toggle('active', a.dataset.page === page);
+        });
+
+        var sections = {
+          'jobs': document.getElementById('jobs'),
+          'applicants': document.getElementById('applicants'),
+          'pipeline': document.getElementById('pipeline-section'),
+          'schedule': document.getElementById('schedule-section'),
+          'blogs': document.getElementById('blogs-section'),
+        };
+
+        var hero = document.querySelector('.dashboard-hero');
+        var isOverview = page === 'overview';
+
+        Object.keys(sections).forEach(function (key) {
+          var el = sections[key];
+          if (!el) return;
+          var shouldShow = key === page || (isOverview && (key === 'jobs' || key === 'applicants'));
+          if (shouldShow) {
+            el.style.display = '';
+            el.classList.remove('hiding');
+            el.classList.add('showing');
+            setTimeout(function () { el.classList.remove('showing'); }, 400);
+          } else {
+            el.classList.add('hiding');
+            setTimeout(function () { el.style.display = 'none'; el.classList.remove('hiding'); }, 300);
+          }
+        });
+
+        if (isOverview) {
+          hero.style.display = '';
+          hero.classList.remove('hiding');
+          hero.classList.add('showing');
+          setTimeout(function () { hero.classList.remove('showing'); }, 400);
+        } else {
+          hero.classList.add('hiding');
+          setTimeout(function () { hero.style.display = 'none'; hero.classList.remove('hiding'); }, 300);
+        }
+
+        if (page === 'pipeline') {
+          var user = getCurrentUser();
+          renderKanbanBoard('kanban-container', user.id);
+        }
+
+        if (page === 'blogs') {
+          renderCompanyBlogs();
+        }
+
+        if (page === 'schedule') {
+          var user = getCurrentUser();
+          renderCompanySlotCreator('scheduler-container', user.id);
+        }
+      }
+    };
+
+    companyApp.init();
+    initCardTilt('.job-card-premium');
+
+    // ── Blogs ──
+    function renderCompanyBlogs () {
+      var blogs = getAllBlogs();
+      var grid = document.getElementById('blogs-grid');
+      var empty = document.getElementById('blogs-empty');
+      if (blogs.length === 0) {
+        grid.innerHTML = '';
+        if (empty) empty.classList.remove('hidden');
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+      var cats = ['All'];
+      blogs.forEach(function (b) { if (b.category && cats.indexOf(b.category) === -1) cats.push(b.category); });
+      var filterBar = document.getElementById('blog-filters');
+      filterBar.innerHTML = cats.map(function (c) {
+        return '<button type="button" class="filter-chip' + (c === 'All' ? ' active' : '') + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+      }).join('');
+
+      function renderFiltered (category) {
+        var filtered = category === 'All' ? blogs : blogs.filter(function (b) { return b.category === category; });
+        grid.innerHTML = filtered.map(function (b) {
+          return '<div class="blog-card glass" data-blog-id="' + b.id + '">' +
+            '<div class="blog-card-icon">' + (b.image || '📝') + '</div>' +
+            '<div class="blog-card-body">' +
+            '  <span class="blog-category">' + escapeHtml(b.category) + '</span>' +
+            '  <h3>' + escapeHtml(b.title) + '</h3>' +
+            '  <p>' + escapeHtml((b.excerpt || b.content || '').substring(0, 100)) + '…</p>' +
+            '  <div class="blog-meta">' +
+            '    <span>' + escapeHtml(b.author || 'CampusRecruit') + '</span>' +
+            '    <span>' + (b.read_time || '3 min') + '</span>' +
+            '  </div>' +
+            '</div>' +
+            '</div>';
+        }).join('');
+        grid.querySelectorAll('.blog-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openCompanyBlog(card.dataset.blogId);
+          });
+        });
+      }
+
+      filterBar.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          filterBar.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          renderFiltered(chip.dataset.cat);
+        });
+      });
+      renderFiltered('All');
+    }
+
+    function openCompanyBlog (blogId) {
+      var blog = getBlogById(blogId);
+      if (!blog) return;
+      document.getElementById('blog-modal-title').textContent = blog.title;
+      document.getElementById('blog-modal-meta').textContent = (blog.author || 'CampusRecruit') + ' · ' + (blog.category || 'General') + ' · ' + (blog.read_time || '3 min read');
+      var content = blog.content || '';
+      var formatted = content.split('\n').filter(function (l) { return l.trim(); }).map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('');
+      document.getElementById('blog-modal-body').innerHTML = '<div class="blog-content">' + formatted + '</div>';
+      document.getElementById('blog-modal').classList.add('active');
+    }
+
+    // Close modals
+    document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        this.closest('.modal-overlay').classList.remove('active');
+      });
+    });
+    document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === this) this.classList.remove('active');
+      });
+    });
+  </script>
+  <script src="js/audio-nav.js"></script>
+</body>
+</html>
